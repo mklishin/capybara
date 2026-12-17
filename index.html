@@ -223,6 +223,66 @@
       border: 1px solid #d4d4d4;
     }
     .info-btn:hover:not(:disabled) { background: #f2f2f2; }
+    .share-btn {
+      position: fixed;
+      top: 56px;
+      right: 14px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e2e2e2;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #777777;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1;
+      box-shadow: none;
+    }
+    .share-btn:hover:not(:disabled) {
+      background: #f7f7f7;
+      color: #444444;
+      border-color: #d5d5d5;
+    }
+    .share-btn::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: 42px;
+      right: 0;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ffffff;
+      background: #333333;
+      padding: 5px 9px;
+      border-radius: 5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .share-btn:hover::after, .share-btn:focus-visible::after { opacity: 1; }
+    #shareFeedback {
+      position: fixed;
+      top: 98px;
+      right: 14px;
+      z-index: 5;
+      padding: 5px 9px;
+      border: 1px solid #e8e8e8;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #666666;
+      font-size: 11px;
+      line-height: 1.3;
+      opacity: 0;
+      transform: translateY(-3px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #shareFeedback.visible { opacity: 1; transform: translateY(0); }
     .info-btn::after {
       content: attr(data-tip);
       position: absolute;
@@ -405,6 +465,8 @@
   </div>
 
   <button class="info-btn" id="infoBtn" data-tip="Зачем жать? Открыть" aria-label="Открыть картинку">?</button>
+  <button class="share-btn" id="shareBtn" type="button" data-tip="Скопировать ссылку" aria-label="Скопировать ссылку">↗</button>
+  <div id="shareFeedback" role="status" aria-live="polite">Ссылка скопирована</div>
   <div class="click-counter" id="clickCounter" title="Сколько раз вы нажали" hidden></div>
 
   <div id="img-modal" role="dialog" aria-modal="true" aria-label="Изображения">
@@ -1952,6 +2014,44 @@
       infoBtn.focus();
     }
     infoBtn.addEventListener('click', openImgModal);
+
+    // ---------- Поделиться: скопировать ссылку на страницу ----------
+    const shareBtn = document.getElementById('shareBtn');
+    const shareFeedback = document.getElementById('shareFeedback');
+    let shareFeedbackTimeout;
+
+    async function copyPageLink() {
+      const pageUrl = window.location.href.split('#')[0];
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(pageUrl);
+        } else {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = pageUrl;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const copied = document.execCommand('copy');
+          tempInput.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        shareFeedback.textContent = 'Ссылка скопирована';
+        shareFeedback.classList.add('visible');
+        shareBtn.dataset.tip = 'Ссылка скопирована';
+        if (typeof ym === 'function') ym(115174530, 'reachGoal', 'social_share_copy');
+      } catch (error) {
+        shareFeedback.textContent = 'Не удалось скопировать ссылку';
+        shareFeedback.classList.add('visible');
+      }
+      clearTimeout(shareFeedbackTimeout);
+      shareFeedbackTimeout = setTimeout(() => {
+        shareFeedback.classList.remove('visible');
+        shareBtn.dataset.tip = 'Скопировать ссылку';
+      }, 1800);
+    }
+    shareBtn.addEventListener('click', copyPageLink);
     imgClose.addEventListener('click', closeImgModal);
     imgModal.addEventListener('click', (e) => {
       if (e.target === imgModal) closeImgModal();
