@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Капибаризатор</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦫%3C/text%3E%3C/svg%3E">
   <style>
     body {
       display: flex;
@@ -28,7 +29,7 @@
       z-index: 10;
     }
     .container {
-      max-width: 480px;
+      max-width: 520px;
       text-align: center;
       position: relative;
       z-index: 2;
@@ -49,9 +50,37 @@
       line-height: 1.5;
       margin-bottom: 28px;
       color: #333333;
+      position: relative;
+      z-index: 2;
+    }
+    .btn-wrapper {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #explosion-backdrop {
+      position: absolute;
+      font-size: 115px;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.2);
+      user-select: none;
+    }
+    #explosion-backdrop.boom {
+      animation: boomFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes boomFlash {
+      0% { opacity: 0; transform: scale(0.2) rotate(-15deg); }
+      25% { opacity: 0.95; transform: scale(1.25) rotate(8deg); }
+      100% { opacity: 0; transform: scale(1.65) rotate(0deg); }
     }
     button {
-      padding: 12px 28px;
+      position: relative;
+      z-index: 2;
+      padding: 13px 30px;
       font-size: 15px;
       font-weight: 500;
       color: #ffffff;
@@ -61,12 +90,8 @@
       cursor: pointer;
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    button:hover:not(:disabled) {
-      background-color: #333333;
-    }
-    button:active:not(:disabled) {
-      transform: scale(0.95);
-    }
+    button:hover:not(:disabled) { background-color: #333333; }
+    button:active:not(:disabled) { transform: scale(0.95); }
     button:disabled {
       background-color: #d4d4d4;
       border-color: #d4d4d4;
@@ -74,46 +99,47 @@
       cursor: not-allowed;
     }
     #result {
-      margin-top: 24px;
-      min-height: 28px;
+      margin-top: 28px;
+      min-height: 54px;
       opacity: 0;
       transition: opacity 0.4s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
+      position: relative;
+      z-index: 2;
     }
-    #result.show {
-      opacity: 1;
-    }
+    #result.show { opacity: 1; }
     #message {
       font-size: 15px;
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.35;
       color: #111111;
     }
     #message.feisty {
-      font-size: 18px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #ff3b30, #ff9500, #d90429);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: var(--msg-gradient, linear-gradient(90deg, #ff2a1f, #ff8800, #d90429));
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(255, 94, 0, 0.2));
       animation: feistyPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     @keyframes feistyPop {
-      0% { transform: scale(0.6) rotate(-4deg); }
-      50% { transform: scale(1.12) rotate(3deg); }
-      75% { transform: scale(0.97) rotate(-1.5deg); }
+      0% { transform: scale(0.55) rotate(-4deg); }
+      50% { transform: scale(1.14) rotate(2.5deg); }
+      75% { transform: scale(0.96) rotate(-1deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
     #capybara-img {
       display: none;
-      width: 96px;
+      width: 112px;
       height: auto;
     }
-    #capybara-img.visible {
-      display: block;
-    }
+    #capybara-img.visible { display: block; }
   </style>
 </head>
 <body>
@@ -122,29 +148,36 @@
 
   <div class="container" id="mainContainer">
     <p>Нажмите на кнопку, чтобы превратить случайного человека на Земле в капибару. Будьте осторожны, вероятность того, что этим человеком окажетесь именно вы, составляет примерно 1 к 8,2 миллиардам (около 0,000000012%).</p>
-    <button id="capyBtn">Нажать</button>
-    
+
+    <div class="btn-wrapper">
+      <div id="explosion-backdrop" aria-hidden="true">💥</div>
+      <button id="capyBtn">Нажать</button>
+    </div>
+
     <div id="result">
       <div id="message"></div>
-      <!-- Minimalist Capybara SVG -->
-      <svg id="capybara-img" viewBox="0 0 120 90" fill="none" xmlns="http://w3.org">
-        <rect x="26" y="64" width="10" height="18" rx="4" fill="#6E4730"/>
-        <rect x="80" y="64" width="10" height="18" rx="4" fill="#6E4730"/>
-        <rect x="18" y="34" width="76" height="40" rx="20" fill="#8C5B3C"/>
-        <rect x="34" y="66" width="10" height="18" rx="4" fill="#7D5034"/>
-        <rect x="72" y="66" width="10" height="18" rx="4" fill="#7D5034"/>
-        <circle cx="78" cy="22" r="5" fill="#6E4730"/>
-        <rect x="68" y="18" width="42" height="28" rx="12" fill="#8C5B3C"/>
-        <rect x="92" y="24" width="20" height="21" rx="8" fill="#7D5034"/>
-        <path d="M82 28 Q86 31 90 28" stroke="#2B1B12" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="107" cy="29" r="2" fill="#2B1B12"/>
-        <path d="M104 37 Q108 39 111 36" stroke="#2B1B12" stroke-width="1.8" stroke-linecap="round"/>
+      <svg id="capybara-img" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="26" y="70" width="10" height="18" rx="4" fill="#6E4730"/>
+        <rect x="80" y="70" width="10" height="18" rx="4" fill="#6E4730"/>
+        <rect x="18" y="40" width="76" height="40" rx="20" fill="#8C5B3C"/>
+        <rect x="34" y="72" width="10" height="18" rx="4" fill="#7D5034"/>
+        <rect x="72" y="72" width="10" height="18" rx="4" fill="#7D5034"/>
+        <circle cx="77" cy="28" r="5" fill="#6E4730"/>
+        <rect x="68" y="24" width="42" height="28" rx="12" fill="#8C5B3C"/>
+        <rect x="92" y="30" width="20" height="21" rx="8" fill="#7D5034"/>
+        <path d="M81 35 Q85 38 89 35" stroke="#2B1B12" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="107" cy="35" r="2" fill="#2B1B12"/>
+        <path d="M103 43 Q107 46 111 42" stroke="#2B1B12" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="90" cy="18" rx="8.5" ry="7" fill="#FF7B00"/>
+        <circle cx="87" cy="15.5" r="1.8" fill="rgba(255,255,255,0.45)"/>
+        <ellipse cx="93" cy="10.5" rx="4.5" ry="2.2" transform="rotate(-22 93 10.5)" fill="#2E9E44"/>
       </svg>
     </div>
   </div>
 
   <script>
     const btn = document.getElementById('capyBtn');
+    const explosion = document.getElementById('explosion-backdrop');
     const container = document.getElementById('mainContainer');
     const result = document.getElementById('result');
     const msg = document.getElementById('message');
@@ -152,9 +185,171 @@
     const canvas = document.getElementById('confetti-canvas');
     const ctx = canvas.getContext('2d');
 
+    const buttonLabels = [
+      'Нажать',
+      'Капибаризировать!',
+      'Жмяк!',
+      'Ещё разок',
+      'Превратить случайного',
+      'Активировать чилл',
+      'Выдать лапки',
+      'Запустить луч балдежа',
+      'Тыкнуть',
+      'Послать мандаринку',
+      'Сделать водосвинкой',
+      'Рискнуть (1 к 8,2 млрд)',
+      'Окапибарить кого-нибудь',
+      'Пустить в речку',
+      'Включить дзен',
+      'Шлёпнуть по кнопке',
+      'Повысить уровень пушистости',
+      'Создать батончик',
+      'Отправить в онсэн',
+      'Нажать без суеты',
+      'Бабахнуть вайбом',
+      'Спасти от дедлайнов',
+      'Перевести на траву',
+      'Наколдовать ушки',
+      'Жать сюда',
+      'Устроить тыг-дык',
+      'Поделиться балдежом',
+      'Кликнуть на удачу',
+      'Призвать капибару',
+      'Выпустить зверя',
+      'Подкинуть осоки',
+      'Запустить пушистый апдейт',
+      'Расслабить всех',
+      'Нажать лапкой',
+      'Отправить в камыши',
+      'Включить режим «хрум-хрум»',
+      'Выдать нос-картошку',
+      'Окунуть в тёплую воду',
+      'Вызвать утку на спину',
+      'Запустить капибаризацию',
+      'Перейти на траву',
+      'Отключить будильник',
+      'Дать юдзу на голову',
+      'Тыкнуть с достоинством',
+      'Раздать невозмутимость',
+      'Добавить округлости',
+      'Нажать и выдохнуть',
+      'Отменить все встречи',
+      'Сыграть в рулетку чилла',
+      'Бахнуть мандарином',
+      'Выдать пожизненный онсэн',
+      'Погладить кнопку',
+      'Пусть кто-нибудь отдохнёт',
+      'Ввести в режим «пофиг»',
+      'Подарить шёрстку',
+      'Позвать черепашку покататься',
+      'Нажать медленно и красиво',
+      'Выдать лицо полного принятия',
+      'Устроить тихий хрум',
+      'Превратить в батон',
+      'Запустить режим дивана',
+      'Отправить на водопой',
+      'Включить вселенский покой',
+      'Щёлкнуть по судьбе',
+      'Нажать, пока не передумал'
+    ];
+
+    const successMessages = [
+      'Ещё один капибаризирован!',
+      'Минус один человек, плюс одна капибара!',
+      'Кто-то только что отменил все встречи и пошёл в речку!',
+      'Готово! Чей-то уровень стресса упал до нуля.',
+      'В мире стало на одного чиллового парня больше!',
+      'Бам! Кому-то срочно понадобился мандарин на голову.',
+      'Ещё одна душа обрела пушистый покой!',
+      'Поздравляем, кто-то больше не платит налоги!',
+      'Чпок! И вместо офисного работника — водосвинка.',
+      'Плюс один любитель тёплых источников!',
+      'Кто-то только что забыл, что такое дедлайны!',
+      'Успешно! Где-то в мире стало на одного грызуна больше.',
+      'Ещё один счастливчик теперь дружит с птичками и крокодилами!',
+      'Операция «Мохнатая Булочка» прошла успешно!',
+      'Кому-то теперь абсолютно всё равно на курс валют!',
+      'Готово! Чей-то понедельник официально превратился в субботу.',
+      'Трансформация завершена: лапки активированы!',
+      'Мир стал чуточку мягче и спокойнее!',
+      'Кто-то только что променял ипотеку на охапку травы!',
+      'Есть пробитие! Пополнение в рядах капибар.',
+      'Чей-то внутренний зверь наконец-то вырвался наружу!',
+      'Кто-то только что осознал, что суета — это иллюзия, а камыши — реальность!',
+      'Плюх! Чьё-то тело само собой зашло в тёплую лужу по самую макушку.',
+      'Балансировка мандарина на носу осваивается прямо сейчас!',
+      'Кто-то только что превратился в гигантский пушистый батон с ушками!',
+      'В Южной Америке стало на одного невозмутимого соседа больше!',
+      'Ещё один человек достиг дзена, носа-картошки и идеальной округлости.',
+      'Чей-то будильник на завтра официально потерял всякий смысл!',
+      'Кто-то прямо сейчас смотрит в пустоту с лицом полного принятия.',
+      'Капибара-вайб успешно загружен в случайного жителя планеты!',
+      'Ещё один гражданин выбрал карьеру живого дивана для уток!',
+      'Успех! Кто-то больше не спорит в комментариях, а жуёт осоку.',
+      'Кому-то только что выдали пожизненный абонемент в онсэн с юдзу!',
+      'Пуф! Вместо тревожных мыслей в голове теперь только «хрум-хрум».',
+      'Кто-то только что стал официальным символом мирового спокойствия!',
+      'Чья-то спина больше не болит — теперь она создана для катания черепашек.',
+      'Ещё один счастливый обладатель жёсткой шёрстки и мягкого характера!',
+      'Кто-то прямо сейчас издал тихий счастливый свист и пошёл спать!',
+      'Срочные новости: популяция водосвинок выросла на одну единицу!',
+      'Чьи-то штаны внезапно стали малы, зато мех отрастает густой и шелковистый!',
+      'Кто-то только что выбрал быть мокрой картошкой, а не решать проблемы!',
+      'Поздравляем! На планете стало на одного гигантского хомяка-философа больше.',
+      'Кому-то теперь совершенно не нужно чистить зубы — они сами стачиваются!',
+      'Ещё один человек познал истинную свободу от обуви и расписаний!',
+      'Чья-то походка только что сменилась на величественный неторопливый тыг-дык!',
+      'Готово! Кто-то уже сидит в реке с каменным лицом полного блаженства.',
+      'В полку мохнатых миротворцев прибыло!',
+      'Кто-то только что поменял смартфон на веточку и ни о чём не жалеет!',
+      'Ещё один индивид перешёл на сторону абсолютного чилла!',
+      'Чей-то босс завтра очень удивится, увидев в кресле огромную капибару!',
+      'Плюс один мастер по ничегонеделанию мирового класса!',
+      'Чья-то экзистенциальная тревога только что сменилась вопросом «поплавать или подремать?»',
+      'Кто-то только что выиграл эволюцию без единого резкого движения!',
+      'Чей-то код не скомпилировался, и он решил: «Да и ладно, я теперь грызун»!',
+      'У кого-то внезапно пропало желание отвечать на голосовые длиннее пяти секунд!',
+      'Чья-то харизма взлетела до небес, хотя выражение лица вообще не поменялось!',
+      'Кто-то только что официально стал объектом зависти всех интровертов планеты!',
+      'Ещё один человек понял, что лучший тайм-менеджмент — это лежать в камышах!',
+      'Чей-то диетолог в шоке: пациент перешёл на стопроцентную травяную диету!',
+      'Кто-то только что получил чёрный пояс по невозмутимости!',
+      'Минус один участник крысиных бегов, плюс один чемпион по плаванию!',
+      'Кто-то только что поймал абсолютный балдёж в тёплой воде с мандаринкой!',
+      'Уровень балдежа превысил все мыслимые пределы: кто-то официально стал капибарой!',
+      'Кому-то прямо сейчас настолько балдёжно, что даже моргать лень!',
+      'Внимание: в мире зафиксирован мощнейший выброс чистого капибарьего балдежа!',
+      'Кто-то только что ушёл в бессрочный отпуск по уходу за собственным балдежом!',
+      'Срочно! Чья-то жизнь превратилась в сплошной спа-курорт и балдёж на солнышке!',
+      'Готово! Ещё один счастливчик постиг высшее искусство ленивого балдежа!',
+      'Кто-то только что променял все дела на бескрайний океан балдежа и осоки!',
+      'Чей-то организм официально перешёл на питание солнечными лучами и балдежом!',
+      'Плюс один профессиональный балдёжник с ушками и мокрым носом!',
+      'Кто-то прямо сейчас лежит пузом кверху и излучает чистый, концентрированный балдёж!'
+    ];
+
+    const natureEmojis = ['🌿', '🌱', '🍃', '🍀', '☘️'];
+    const BASE_HUES = [10, 28, 45, 130, 160];
+    let lastMsgIndex = -1;
+    let lastBtnIndex = 0;
     let hideTimeout;
     let particles = [];
     let animFrame;
+
+    function getRandomItem(list, lastIndex) {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * list.length);
+      } while (idx === lastIndex && list.length > 1);
+      return { text: list[idx], index: idx };
+    }
+
+    function setRandomMessageGradient() {
+      const h1 = (BASE_HUES[Math.floor(Math.random() * BASE_HUES.length)] + (Math.random() * 20 - 10) + 360) % 360;
+      const h2 = (h1 + 25 + Math.random() * 25) % 360;
+      const h3 = (h1 - 20 + 360) % 360;
+      msg.style.setProperty('--msg-gradient', 'linear-gradient(90deg, hsl(' + h1 + ', 95%, 48%), hsl(' + h2 + ', 98%, 48%), hsl(' + h3 + ', 90%, 44%))');
+    }
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -163,63 +358,76 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function burstConfetti(originX, originY, count = 50) {
-      const colors = ['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#007aff', '#af52de', '#8C5B3C'];
+    function getVariedColor() {
+      const baseHue = BASE_HUES[Math.floor(Math.random() * BASE_HUES.length)];
+      const hue = (baseHue + (Math.random() * 26 - 13) + 360) % 360;
+      const sat = 80 + Math.random() * 18;
+      const light = 48 + Math.random() * 14;
+      return 'hsl(' + hue + ', ' + sat + '%, ' + light + '%)';
+    }
+
+    function burstConfetti(originX, originY, count) {
+      const shapes = ['tangerine', 'star', 'rect', 'circle', 'triangle', 'ribbon', 'diamond', 'heart', 'sparkle', 'squiggle'];
+      const capyEmojisToSpawn = Math.random() < 0.35 ? (Math.random() < 0.3 ? 2 : 1) : 0;
+      const natureEmojisToSpawn = Math.random() < 0.55 ? (2 + Math.floor(Math.random() * 3)) : 0;
+
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 3 + Math.random() * 8;
-        const roll = Math.random();
+        const speed = 3 + Math.random() * 8.8;
+        let shape = shapes[Math.floor(Math.random() * shapes.length)];
+        let emojiChar = null;
 
-        // ~30% tangerines, ~20% yellow stars, ~50% standard confetti
-        let type = 'rect';
-        let size = 5 + Math.random() * 5;
-        if (roll < 0.30) {
-          type = 'tangerine';
-          size = 6 + Math.random() * 3;
-        } else if (roll < 0.50) {
-          type = 'star';
-          size = 6 + Math.random() * 3.5;
+        if (i < capyEmojisToSpawn) {
+          shape = 'emoji';
+          emojiChar = '🦫';
+        } else if (i < capyEmojisToSpawn + natureEmojisToSpawn) {
+          shape = 'emoji';
+          emojiChar = natureEmojis[Math.floor(Math.random() * natureEmojis.length)];
         }
+
+        const isEmoji = shape === 'emoji';
+        const isSpecialShape = shape === 'tangerine' || shape === 'star' || shape === 'heart' || shape === 'sparkle';
 
         particles.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 3.2,
-          size: size,
-          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.sin(angle) * speed - 3.4,
+          size: isEmoji ? 17 + Math.random() * 7 : (isSpecialShape ? 6 + Math.random() * 3.8 : 5 + Math.random() * 5.2),
+          color: getVariedColor(),
+          hueShift: Math.random() * 26 - 13,
           rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 12,
+          rotSpeed: isEmoji ? (Math.random() - 0.5) * 7 : (Math.random() - 0.5) * 14,
+          flipSpeed: 0.08 + Math.random() * 0.12,
+          flipPhase: Math.random() * Math.PI * 2,
           alpha: 1,
-          type: type
+          type: shape,
+          emoji: emojiChar
         });
       }
       if (!animFrame) updateConfetti();
     }
 
-    function drawTangerine(ctx, radius) {
+    function drawTangerine(ctx, radius, hueShift) {
       ctx.beginPath();
       ctx.ellipse(0, 0, radius, radius * 0.88, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#ff7b00';
+      ctx.fillStyle = 'hsl(' + (28 + hueShift * 0.5) + ', 100%, 50%)';
       ctx.fill();
-
       ctx.beginPath();
       ctx.arc(-radius * 0.3, -radius * 0.25, radius * 0.22, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
       ctx.fill();
-
       ctx.beginPath();
       ctx.ellipse(radius * 0.25, -radius * 0.9, radius * 0.45, radius * 0.22, -0.4, 0, Math.PI * 2);
-      ctx.fillStyle = '#2e9e44';
+      ctx.fillStyle = 'hsl(' + (130 + hueShift * 0.6) + ', 60%, 38%)';
       ctx.fill();
     }
 
-    function drawStar(ctx, outerRadius) {
+    function drawStar(ctx, outerRadius, hueShift) {
       const spikes = 5;
       const innerRadius = outerRadius * 0.45;
       let rot = (Math.PI / 2) * 3;
       const step = Math.PI / spikes;
-
       ctx.beginPath();
       ctx.moveTo(0, -outerRadius);
       for (let i = 0; i < spikes; i++) {
@@ -229,12 +437,41 @@
         rot += step;
       }
       ctx.closePath();
-      ctx.fillStyle = '#ffd60a';
+      ctx.fillStyle = 'hsl(' + (48 + hueShift * 0.4) + ', 100%, 52%)';
       ctx.fill();
+    }
+
+    function drawSparkle(ctx, r) {
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawHeart(ctx, r) {
+      const s = r * 0.65;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.8);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.4, -s * 0.6, -s * 1.3, 0, -s * 0.4);
+      ctx.bezierCurveTo(s * 0.6, -s * 1.3, s * 1.4, -s * 0.4, 0, s * 0.8);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawEmoji(ctx, size, char) {
+      ctx.font = Math.round(size) + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(char, 0, 0);
     }
 
     function updateConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -242,7 +479,8 @@
         p.vy += 0.28;
         p.vx *= 0.98;
         p.rotation += p.rotSpeed;
-        p.alpha -= 0.015;
+        p.flipPhase += p.flipSpeed;
+        p.alpha -= 0.014;
 
         if (p.alpha <= 0) {
           particles.splice(i, 1);
@@ -252,14 +490,55 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.globalAlpha = p.alpha;
 
-        if (p.type === 'tangerine') {
-          drawTangerine(ctx, p.size);
+        if (p.type !== 'tangerine' && p.type !== 'star' && p.type !== 'emoji' && p.type !== 'heart') {
+          ctx.scale(1, Math.max(0.25, Math.abs(Math.cos(p.flipPhase))));
+        }
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = p.color;
+
+        if (p.type === 'emoji') {
+          drawEmoji(ctx, p.size, p.emoji);
+        } else if (p.type === 'tangerine') {
+          drawTangerine(ctx, p.size, p.hueShift);
         } else if (p.type === 'star') {
-          drawStar(ctx, p.size);
+          drawStar(ctx, p.size, p.hueShift);
+        } else if (p.type === 'sparkle') {
+          drawSparkle(ctx, p.size);
+        } else if (p.type === 'heart') {
+          drawHeart(ctx, p.size);
+        } else if (p.type === 'diamond') {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size * 0.65);
+          ctx.lineTo(p.size * 0.45, 0);
+          ctx.lineTo(0, p.size * 0.65);
+          ctx.lineTo(-p.size * 0.45, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.type === 'squiggle') {
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-p.size * 0.6, 0);
+          ctx.quadraticCurveTo(-p.size * 0.3, -p.size * 0.45, 0, 0);
+          ctx.quadraticCurveTo(p.size * 0.3, p.size * 0.45, p.size * 0.6, 0);
+          ctx.stroke();
+        } else if (p.type === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.type === 'triangle') {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size * 0.6);
+          ctx.lineTo(p.size * 0.55, p.size * 0.45);
+          ctx.lineTo(-p.size * 0.55, p.size * 0.45);
+          ctx.closePath();
+          ctx.fill();
+        } else if (p.type === 'ribbon') {
+          ctx.fillRect(-p.size * 0.7, -p.size * 0.2, p.size * 1.4, p.size * 0.35);
         } else {
-          ctx.fillStyle = p.color;
           ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
         }
 
@@ -270,6 +549,7 @@
         animFrame = requestAnimationFrame(updateConfetti);
       } else {
         animFrame = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
     }
 
@@ -278,35 +558,46 @@
       result.classList.remove('show');
       msg.classList.remove('feisty');
       container.classList.remove('shake');
-
+      explosion.classList.remove('boom');
       void container.offsetWidth;
       container.classList.add('shake');
+
+      if (Math.random() < 0.12) {
+        explosion.classList.add('boom');
+      }
 
       const rect = btn.getBoundingClientRect();
       const btnCenterX = rect.left + rect.width / 2;
       const btnCenterY = rect.top + rect.height / 2;
 
-      // Real 1 in 8.2 billion chance
       const isUserCapybara = Math.random() < (1 / 8200000000);
 
       if (isUserCapybara) {
-        burstConfetti(btnCenterX, btnCenterY, 130);
+        explosion.classList.add('boom');
+        burstConfetti(btnCenterX, btnCenterY, 150);
         msg.textContent = 'Теперь вы капибара, у вас лапки и вы больше не можете капибаризировать других.';
         capyImg.classList.add('visible');
         btn.disabled = true;
         result.classList.add('show');
       } else {
-        burstConfetti(btnCenterX, btnCenterY, 50);
-        msg.textContent = 'Ещё один капибаризирован!';
+        const nextBtn = getRandomItem(buttonLabels, lastBtnIndex);
+        lastBtnIndex = nextBtn.index;
+        btn.textContent = nextBtn.text;
+
+        const nextMsg = getRandomItem(successMessages, lastMsgIndex);
+        lastMsgIndex = nextMsg.index;
+
+        setRandomMessageGradient();
+        msg.textContent = nextMsg.text;
+        burstConfetti(btnCenterX, btnCenterY, 65);
         msg.classList.add('feisty');
         result.classList.add('show');
 
         hideTimeout = setTimeout(() => {
           result.classList.remove('show');
-        }, 2000);
+        }, 2500);
       }
     });
   </script>
-
 </body>
 </html>
