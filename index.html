@@ -521,6 +521,23 @@
     .gate-btn { width: 100%; }
     .gate-btn.secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
     .gate-btn.secondary:hover:not(:disabled) { background: var(--surface-hover); }
+    /* главная кнопка на 30% крупнее: отступы 13/30 -> 17/39, шрифт 15 -> 19.5 */
+    #capyBtn { padding: 17px 39px; font-size: 19.5px; border-radius: 8px; }
+    #explosion-backdrop { font-size: 150px; }
+    /* после первого нажатия: текст выше, кнопка ещё на 20% крупнее (19.5 -> 23.4, 17/39 -> 20.4/46.8, взрыв 150 -> 180) */
+    #capyBtn {
+      transition: background-color 0.15s ease, transform 0.1s ease, padding 0.3s ease, font-size 0.3s ease;
+    }
+    .container > p { transition: transform 0.4s ease; }
+    .container.played > p { transform: translateY(calc(-1 * min(40px, 6vh))); }
+    .container.played #capyBtn { padding: 20.4px 46.8px; font-size: 23.4px; }
+    .container.played #explosion-backdrop { font-size: 180px; }
+    /* без выделения текста при частых кликах и долгом нажатии */
+    button, .container {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
   </style>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -1112,7 +1129,37 @@
       'Нарисовать круг с мандарином',
       'Центрировать мандарин ушами',
       'Отправить «хрум» всем в чат',
-      'Улечься в серверной'
+      'Улечься в серверной',
+      'Зажать и не отпускать',
+      'Подержать кнопку за лапку',
+      'Нажать с чувством',
+      'Нажать сильнее (эффекта нет)',
+      'Подержать мандарин в уме',
+      'Потрогать кнопку носом',
+      'Нажать и мурлыкнуть',
+      'Подышать на кнопку',
+      'Покрутить хвостом (мысленно)',
+      'Дать кнопке потрястись',
+      'Нажать, пока вибрирует',
+      'Расслабить указательный палец',
+      'Выдать кнопке мандарин',
+      'Уложить кнопку спать',
+      'Хрюкнуть кнопке в ответ',
+      'Просто тапнуть и выдохнуть',
+      'Нажать на мягкое',
+      'Побаловать кнопку',
+      'Опробовать лапку на кнопке',
+      'Сказать кнопке «хрум»',
+      'Нажать на кнопку счастья',
+      'Включить вибрацию уюта',
+      'Нажать пальцем-лапкой',
+      'Потрясти экран по-капибарски',
+      'Отпустить, а потом нажать',
+      'Подёргать ушко кнопки',
+      'Сунуть нос в кнопку',
+      'Нажать и улыбнуться',
+      'Выдать кнопке чилл-патч',
+      'Прижать кнопку к тёплой воде'
     ];
 
     const successMessages = [
@@ -2472,6 +2519,7 @@
     const counterNum = document.getElementById('counterNum');
     const counterTitle = document.getElementById('counterTitle');
     function updateCounter() {
+      container.classList.toggle('played', state.n > 0);   // после первого нажатия: текст выше, кнопка крупнее
       zeroHint.hidden = state.n > 0 || state.c;
       clickCounter.hidden = state.n <= 0 && !state.c;
       counterNum.hidden = state.n <= 0;
@@ -2915,7 +2963,7 @@
 
         hideTimeout = setTimeout(() => {
           result.classList.remove('show');
-        }, nextMsg.text.indexOf('LinkedIn') !== -1 ? 10000 : 3500);
+        }, nextMsg.text.indexOf('LinkedIn') !== -1 ? 10000 : 3800);
       }
     });
 
@@ -3221,6 +3269,34 @@
       setInterval(checkDevtoolsSize, 1000);   // размеры окна
       setInterval(detectLowPower, 45000);     // режим энергосбережения iOS
     }
+
+    // ---------- Долгое нажатие: вибрация, пока кнопка зажата ----------
+    const HOLD_MS = 1500;
+    let holdTimer = null;
+    let holdBuzz = null;
+    function startHold() {
+      if (capyLocked || btn.disabled) return;
+      stopHold();
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        safeVibrate(450);
+        holdBuzz = setInterval(() => safeVibrate(450), 400);   // внахлёст — получается непрерывно
+      }, HOLD_MS);
+    }
+    function stopHold() {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      if (holdBuzz) {
+        clearInterval(holdBuzz);
+        holdBuzz = null;
+        safeVibrate(0);   // сразу остановить вибрацию
+      }
+    }
+    btn.addEventListener('pointerdown', startHold);
+    ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(ev => btn.addEventListener(ev, stopHold));
+    document.addEventListener('pointerup', stopHold);
+    window.addEventListener('blur', stopHold);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopHold(); });
 
     // ---------- Старт: восстановить сохранённое состояние ----------
     loadStateSync();
