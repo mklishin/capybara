@@ -521,6 +521,298 @@
     .gate-btn { width: 100%; }
     .gate-btn.secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
     .gate-btn.secondary:hover:not(:disabled) { background: var(--surface-hover); }
+    /* ---------- новогодний режим ---------- */
+    .ny-only { display: none; }
+    .ny .ny-only { display: inline; }
+    .garland { position: fixed; top: 0; left: 0; width: 100%; height: 26px; z-index: 4; pointer-events: none; }
+    .garland svg { width: 100%; height: 100%; display: block; }
+    .garland .bulb { animation: twinkle 1.6s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+    /* ---------- онсэн ---------- */
+    .onsen-btn {
+      margin-top: 4px;
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 20px;
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+    .onsen-btn:hover:not(:disabled) { background: var(--surface-hover); }
+    .onsen-btn[hidden] { display: none; }
+    #onsen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      overflow: hidden;
+      color: #ffffff;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      background: linear-gradient(180deg, #0b1f33 0%, #0f3a4d 24%, #17707a 46%, #1f9a99 100%);
+    }
+    #onsen[hidden] { display: none; }
+    .on-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; pointer-events: none; animation: starTw 3s ease-in-out infinite; }
+    @keyframes starTw { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+    .on-moon {
+      position: absolute; top: 7%; right: 12%; width: 54px; height: 54px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle at 35% 35%, #fffdf0, #ffe9a8 70%, #f5d27a);
+      box-shadow: 0 0 30px 8px rgba(255, 236, 170, 0.45);
+    }
+    .on-hills { position: absolute; left: 0; width: 100%; top: calc(30% - 90px); height: 90px; pointer-events: none; }
+    .on-bamboo {
+      position: absolute; bottom: 70%; width: 9px; border-radius: 4px 4px 0 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 46px, rgba(0, 0, 0, 0.4) 46px 48px),
+        linear-gradient(90deg, #17321f, #2f6a46 50%, #17321f);
+      transform-origin: bottom center; animation: bambooSway 6s ease-in-out infinite;
+    }
+    @keyframes bambooSway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.4deg); } }
+    .on-lantern {
+      position: absolute; top: 0; font-size: 34px; transform-origin: top center; pointer-events: none;
+      animation: lanternSwing 5s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(255, 170, 60, 0.8));
+    }
+    .on-lantern::before { content: ''; position: absolute; left: 50%; top: -40px; width: 1px; height: 40px; background: rgba(255, 255, 255, 0.4); }
+    @keyframes lanternSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    .on-reflect {
+      position: absolute; right: calc(12% + 14px); top: 30%; width: 26px; height: 34%; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 236, 170, 0.4), rgba(255, 236, 170, 0));
+      filter: blur(7px); transform-origin: top center; animation: reflectPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes reflectPulse { 0%, 100% { transform: scaleX(0.7); opacity: 0.7; } 50% { transform: scaleX(1.3); opacity: 1; } }
+    #onsen::after {
+      content: ''; position: absolute; inset: 0; z-index: 7; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.38) 100%);
+    }
+    .on-snow { display: none; position: absolute; top: 0; z-index: 7; font-size: 16px; opacity: 0.8; pointer-events: none; animation: snowFall 11s linear infinite; }
+    .ny .on-snow { display: block; }
+    @keyframes snowFall { from { transform: translate(0, -8vh); } to { transform: translate(36px, 108vh); } }
+    .on-ring {
+      position: absolute; left: 50%; top: 66%; width: 150px; height: 26px; margin-left: -75px; z-index: 2; pointer-events: none;
+      border: 2px solid rgba(255, 255, 255, 0.38); border-radius: 50%; animation: ringOut 4s ease-out infinite;
+    }
+    @keyframes ringOut { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes capyBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    .on-man-i { display: inline-block; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.28)); animation: manFloat 3s ease-in-out infinite; }
+    @keyframes manFloat { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-3px) rotate(6deg); } }
+    .on-duck::after {
+      content: ''; position: absolute; left: 58%; bottom: 6px; width: 54px; height: 7px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3); filter: blur(2px); pointer-events: none;
+    }
+    /* ---------- онсэн: улучшенная графика ---------- */
+    .on-moon {
+      background:
+        radial-gradient(circle at 62% 38%, rgba(214, 184, 112, 0.55) 0 5px, transparent 6px),
+        radial-gradient(circle at 36% 64%, rgba(214, 184, 112, 0.45) 0 8px, transparent 9px),
+        radial-gradient(circle at 70% 70%, rgba(214, 184, 112, 0.4) 0 4px, transparent 5px),
+        radial-gradient(circle at 35% 35%, #fffdf0, #ffe9a8 70%, #f5d27a);
+    }
+    .on-water::before, .on-water::after {
+      content: ''; position: absolute; left: 0; right: 0; pointer-events: none;
+    }
+    .on-water::before { top: -11px; height: 20px; opacity: 0.85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0Z' fill='rgba(190,245,245,0.45)'/%3E%3C/svg%3E") repeat-x 0 0 / 200px 20px; animation: waveSlide 7s linear infinite; }
+    .on-water::after { top: -6px; height: 20px; opacity: 0.5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0Z' fill='rgba(190,245,245,0.45)'/%3E%3C/svg%3E") repeat-x 0 0 / 130px 20px; animation: waveSlide2 11s linear infinite reverse; }
+    @keyframes waveSlide { to { background-position-x: 200px; } }
+    @keyframes waveSlide2 { to { background-position-x: 130px; } }
+    .on-capy::after {
+      top: calc(62% - 8px);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0Z' fill='rgba(190,245,245,0.45)'/%3E%3C/svg%3E") repeat-x 0 0 / 180px 18px, linear-gradient(180deg, rgba(60, 190, 195, 0.62) 8px, rgba(20, 120, 140, 0.8));
+      border-top: 0;
+      animation: waveSlide3 6s linear infinite;
+    }
+    @keyframes waveSlide3 { to { background-position: 180px 0, 0 0; } }
+    .on-glint {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%; z-index: 3; pointer-events: none;
+      background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.4);
+      animation: starTw 2.6s ease-in-out infinite;
+    }
+    .on-fly {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%; z-index: 6; pointer-events: none;
+      background: #fff6a8; box-shadow: 0 0 8px 3px rgba(255, 240, 140, 0.8);
+      animation: flyMove var(--d, 9s) ease-in-out infinite alternate, flyTw 2.2s ease-in-out infinite;
+    }
+    @keyframes flyMove { from { transform: translate(0, 0); } to { transform: translate(var(--x, 30px), var(--y, -40px)); } }
+    @keyframes flyTw { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    .on-lotus { position: absolute; width: 64px; z-index: 3; pointer-events: none; animation: lotusDrift 9s ease-in-out infinite alternate; }
+    .on-lotus svg { width: 100%; display: block; }
+    @keyframes lotusDrift { from { transform: translate(-14px, 0) rotate(-3deg); } to { transform: translate(14px, 3px) rotate(3deg); } }
+    .on-bamboo::before, .on-bamboo::after {
+      content: ''; position: absolute; top: 6%; width: 28px; height: 9px; background: #2f7a4a; border-radius: 0 100% 0 100%;
+    }
+    .on-bamboo::before { left: 7px; transform: rotate(-24deg); }
+    .on-bamboo::after { right: 7px; transform: scaleX(-1) rotate(-14deg); top: 14%; }
+    .on-rock { width: 170px; height: 84px; bottom: 11%; background: none; box-shadow: none; border-radius: 0; }
+    .on-rock::before { display: none; }
+    .on-rock svg { width: 100%; height: 100%; display: block; }
+    .on-rock.flip svg { transform: scaleX(-1); }
+    .on-frog { font-size: 34px; bottom: calc(11% + 58px); }
+    .on-duck { font-size: 38px; }
+    .on-duck::before {
+      content: ''; position: absolute; left: -2px; right: -2px; bottom: 0; height: 36%; z-index: 1; pointer-events: none;
+      background: linear-gradient(rgba(70, 200, 205, 0), rgba(35, 150, 165, 0.8)); border-radius: 0 0 50% 50%;
+    }
+    .on-man { font-size: 0; }
+    .on-man-i svg { width: 42px; height: 42px; display: block; }
+    .on-lantern { font-size: 0; width: 34px; }
+    .on-lantern svg { width: 100%; display: block; }
+    /* ---------- онсэн: время суток, сезоны, салют, карпы кои ---------- */
+    #onsen { --hill1: #0c2a3b; --hill2: #0a2230; --cloud: rgba(255, 255, 255, 0.85); }
+    .on-hills .h1 { fill: var(--hill1); }
+    .on-hills .h2 { fill: var(--hill2); }
+    #onsen.ph-day {
+      background: linear-gradient(180deg, #4aa8e8 0%, #8fd0f5 20%, #cfeefb 30%, #37b6b2 31%, #1f9a99 100%);
+      --hill1: #5aa0b8; --hill2: #3d86a0;
+    }
+    #onsen.ph-dusk {
+      background: linear-gradient(180deg, #2a2457 0%, #8a3f78 14%, #e0706b 24%, #ffb26b 30%, #2b8f9a 31%, #1b7a88 100%);
+      --hill1: #5a3a6e; --hill2: #3b2650; --cloud: rgba(255, 196, 210, 0.85);
+    }
+    #onsen.ph-day::after { background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.14) 100%); }
+    .ph-day .on-water { background: linear-gradient(180deg, rgba(150, 235, 235, 0.5), rgba(30, 160, 175, 0.45)); }
+    .on-sun {
+      position: absolute; display: none; width: 64px; height: 64px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, #fffbe0, #ffd966 60%, #ffb62e);
+      box-shadow: 0 0 60px 20px rgba(255, 210, 100, 0.55);
+    }
+    .ph-day .on-sun { display: block; top: 7%; left: 18%; }
+    .ph-dusk .on-sun {
+      display: block; top: 20%; left: 62%; width: 84px; height: 84px;
+      background: radial-gradient(circle, #fff1c9, #ffb36b 62%, #ff7a45);
+      box-shadow: 0 0 80px 30px rgba(255, 140, 90, 0.55);
+    }
+    .ph-day .on-moon, .ph-dusk .on-moon, .ph-day .on-reflect, .ph-dusk .on-reflect,
+    .ph-day .on-star, .ph-dusk .on-star, .ph-day .on-fly { display: none; }
+    .on-cloud {
+      position: absolute; display: none; width: 96px; height: 26px; border-radius: 30px; background: var(--cloud);
+      pointer-events: none; animation: cloudDrift 60s linear infinite;
+    }
+    .on-cloud::before, .on-cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+    .on-cloud::before { width: 38px; height: 38px; left: 14px; top: -18px; }
+    .on-cloud::after { width: 28px; height: 28px; left: 50px; top: -12px; }
+    .ph-day .on-cloud, .ph-dusk .on-cloud { display: block; }
+    @keyframes cloudDrift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+    .on-lantern { pointer-events: auto; cursor: pointer; filter: brightness(0.75) saturate(0.7); transition: filter 0.3s; }
+    .on-lantern.lit { filter: drop-shadow(0 0 12px rgba(255, 170, 60, 0.85)); }
+    .on-lantern::after { content: ''; position: absolute; inset: -8px; }
+    .on-fly { pointer-events: auto; cursor: pointer; }
+    .on-fly::before { content: ''; position: absolute; inset: -14px; }
+    .on-fly.caught { animation: flyCaught 0.6s ease-out forwards; }
+    @keyframes flyCaught { 0% { transform: scale(1); opacity: 1; } 40% { transform: scale(5); opacity: 0.9; } 100% { transform: scale(8); opacity: 0; visibility: hidden; } }
+    .on-petal {
+      display: none; position: absolute; top: 0; z-index: 7; width: 11px; height: 8px; border-radius: 100% 0 100% 0;
+      background: #ffc2d6; opacity: 0.9; pointer-events: none; animation: petalFall 12s linear infinite;
+    }
+    .spring .on-petal { display: block; }
+    @keyframes petalFall {
+      from { transform: translate(0, -6vh) rotate(0); }
+      50% { transform: translate(40px, 50vh) rotate(260deg); }
+      to { transform: translate(-20px, 108vh) rotate(540deg); }
+    }
+    .on-rocket {
+      position: absolute; width: 3px; height: 14px; margin-left: -1.5px; z-index: 8; pointer-events: none; border-radius: 2px;
+      background: linear-gradient(#fff, rgba(255, 200, 120, 0)); transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    .on-fw {
+      position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; z-index: 8; pointer-events: none;
+      background: var(--c, #fff); box-shadow: 0 0 6px 2px var(--c, #fff); animation: fwBurst 1.4s ease-out forwards;
+    }
+    @keyframes fwBurst { from { transform: translate(0, 0) scale(1); opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--dx), calc(var(--dy) + 30px)) scale(0.4); opacity: 0; } }
+    .on-koi { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; opacity: 0.92; }
+    .on-koi svg { width: 100%; height: 100%; display: block; }
+    .on-food {
+      position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; z-index: 3;
+      pointer-events: none; background: #d9b27c; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .on-cloud, .on-petal { animation: none; }
+    }
+    .on-water {
+      position: absolute; left: 0; right: 0; top: 30%; bottom: 0;
+      background: linear-gradient(180deg, rgba(90, 210, 210, 0.35), rgba(20, 120, 140, 0.55));
+      border-top: 2px solid rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+    }
+    .on-steam { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .on-steam span {
+      position: absolute; bottom: -60px; width: 110px; height: 110px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 70%);
+      filter: blur(6px);
+      animation: steamUp 9s ease-in infinite;
+    }
+    @keyframes steamUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-70vh) scale(1.6); opacity: 0; }
+    }
+    .on-capy { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); width: 210px; z-index: 2; cursor: pointer; }
+    .on-capy svg { width: 100%; height: auto; display: block; animation: capyBob 5s ease-in-out infinite; }
+    /* передний слой воды на всю ширину экрана: капибара «сидит» в воде */
+    .on-capy::after {
+      content: ''; position: absolute; left: -100vw; right: -100vw; top: 62%; bottom: -100vh; z-index: 1;
+      background: linear-gradient(180deg, rgba(60, 190, 195, 0.62), rgba(20, 120, 140, 0.8));
+      border-top: 2px solid rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+    }
+    .on-duck {
+      position: absolute; left: 0; z-index: 4; font-size: 38px; cursor: pointer;
+      animation: duckDrift var(--dur, 30s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes duckDrift { from { transform: translateX(108vw); } to { transform: translateX(-18vw); } }
+    .on-duck span { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+    .on-duck.hop span { animation: hop 0.5s ease-out; }
+    @keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-22px) rotate(-10deg); } 100% { transform: translateY(0); } }
+    .on-rock {
+      position: absolute; bottom: 12%; width: 150px; height: 64px; z-index: 5;
+      border-radius: 70px 70px 12px 12px;
+      background: radial-gradient(ellipse at 30% 20%, #7d8b92, #46535a 60%, #2d383e);
+      box-shadow: inset 0 6px 8px rgba(255, 255, 255, 0.08), 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+    .on-rock::before {
+      content: ''; position: absolute; left: 18%; right: 18%; top: 0; height: 12px; border-radius: 40px 40px 0 0;
+      background: linear-gradient(#4a8a4f, rgba(74, 138, 79, 0));
+    }
+    .on-frog { position: absolute; bottom: calc(12% + 50px); font-size: 34px; cursor: pointer; z-index: 6; }
+    .on-frog.jump { animation: frogJump 0.5s ease-out; }
+    @keyframes frogJump { 0% { transform: translateY(0); } 40% { transform: translateY(-28px); } 100% { transform: translateY(0); } }
+    .on-man { position: absolute; left: 0; top: 0; font-size: 36px; z-index: 4; cursor: grab; touch-action: none; will-change: transform; }
+    .on-man.drag { cursor: grabbing; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)); }
+    .on-ripple {
+      position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; z-index: 3;
+      border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 50%;
+      animation: ripple 1.1s ease-out forwards; pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(7); opacity: 0; } }
+    .on-float {
+      position: absolute; z-index: 9; font-size: 16px; font-weight: 700; pointer-events: none;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      animation: floatUp 1.3s ease-out forwards;
+    }
+    @keyframes floatUp { from { transform: translate(-50%, 0); opacity: 1; } to { transform: translate(-50%, -50px); opacity: 0; } }
+    .on-hint {
+      position: absolute; top: 62px; left: 50%; transform: translateX(-50%); z-index: 8;
+      font-size: 13px; opacity: 0.85; text-align: center; pointer-events: none; transition: opacity 1s;
+      width: min(86vw, 420px);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+    .on-btn {
+      position: absolute; top: 12px; z-index: 10; height: 36px; padding: 0 14px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 14px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .on-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.28); }
+    .on-exit { left: 12px; }
+    .on-mute { right: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      .on-duck { animation: none; left: 40%; }
+      .on-duck span, .on-steam span, .garland .bulb { animation: none; }
+      .on-steam { display: none; }
+      .on-star, .on-bamboo, .on-lantern, .on-reflect, .on-snow, .on-ring, .on-man-i, .on-capy svg { animation: none; }
+      .on-snow { display: none !important; }
+      .on-fly, .on-lotus, .on-glint, .on-water::before, .on-water::after, .on-capy::after { animation: none; }
+    }
     /* главная кнопка на 30% крупнее: отступы 13/30 -> 17/39, шрифт 15 -> 19.5 */
     #capyBtn { padding: 17px 39px; font-size: 19.5px; border-radius: 8px; }
     #explosion-backdrop { font-size: 150px; }
@@ -540,7 +832,7 @@
     }
   </style>
   <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
+  <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
@@ -548,10 +840,9 @@
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115174530', 'ym');
 
-    ym(115174530, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115174530" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+    ym(115174530, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
 </head>
 <body>
   <!-- Yandex.Metrika noscript -->
@@ -586,7 +877,8 @@
         <ellipse cx="90" cy="18" rx="8.5" ry="7" fill="#FF7B00"/>
         <circle cx="87" cy="15.5" r="1.8" fill="rgba(255,255,255,0.45)"/>
         <ellipse cx="93" cy="10.5" rx="4.5" ry="2.2" transform="rotate(-22 93 10.5)" fill="#2E9E44"/>
-      </svg><svg class="wreath right" viewBox="-8 6 76 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M40.4 19.4 L37.6 21.0 L35.0 22.8 L32.4 24.8 L30.0 26.9 L27.8 29.2 L25.8 31.7 L23.9 34.3 L22.2 37.0 L20.7 39.8 L19.3 42.8 L18.3 45.8 L17.4 48.9 L16.7 52.0 L16.3 55.2 L16.0 58.4 L16.0 61.6 L16.3 64.8 L16.7 68.0 L17.4 71.1 L18.3 74.2 L19.3 77.2 L20.7 80.2 L22.2 83.0 L23.9 85.7 L25.8 88.3 L27.8 90.8 L30.0 93.1 L32.4 95.2 L35.0 97.2 L37.6 99.0 L40.4 100.6" stroke="#2f6b34" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="42.4" cy="11.8" rx="9" ry="3.8" transform="rotate(292.0 42.4 11.8)" fill="#3f9a47"/><ellipse cx="47.9" cy="21.4" rx="9" ry="3.8" transform="rotate(368.0 47.9 21.4)" fill="#2e7d32"/><ellipse cx="35.1" cy="15.5" rx="9" ry="3.8" transform="rotate(283.0 35.1 15.5)" fill="#3f9a47"/><ellipse cx="42.0" cy="24.1" rx="9" ry="3.8" transform="rotate(359.0 42.0 24.1)" fill="#2e7d32"/><ellipse cx="28.4" cy="20.2" rx="9" ry="3.8" transform="rotate(274.0 28.4 20.2)" fill="#3f9a47"/><ellipse cx="36.7" cy="27.7" rx="9" ry="3.8" transform="rotate(350.0 36.7 27.7)" fill="#2e7d32"/><ellipse cx="22.6" cy="26.0" rx="9" ry="3.8" transform="rotate(265.0 22.6 26.0)" fill="#3f9a47"/><ellipse cx="31.9" cy="32.0" rx="9" ry="3.8" transform="rotate(341.0 31.9 32.0)" fill="#2e7d32"/><ellipse cx="17.8" cy="32.6" rx="9" ry="3.8" transform="rotate(256.0 17.8 32.6)" fill="#3f9a47"/><ellipse cx="27.9" cy="37.1" rx="9" ry="3.8" transform="rotate(332.0 27.9 37.1)" fill="#2e7d32"/><ellipse cx="14.1" cy="39.8" rx="9" ry="3.8" transform="rotate(247.0 14.1 39.8)" fill="#3f9a47"/><ellipse cx="24.8" cy="42.7" rx="9" ry="3.8" transform="rotate(323.0 24.8 42.7)" fill="#2e7d32"/><ellipse cx="11.5" cy="47.6" rx="9" ry="3.8" transform="rotate(238.0 11.5 47.6)" fill="#3f9a47"/><ellipse cx="22.5" cy="48.7" rx="9" ry="3.8" transform="rotate(314.0 22.5 48.7)" fill="#2e7d32"/><ellipse cx="10.2" cy="55.6" rx="9" ry="3.8" transform="rotate(229.0 10.2 55.6)" fill="#3f9a47"/><ellipse cx="21.2" cy="55.0" rx="9" ry="3.8" transform="rotate(305.0 21.2 55.0)" fill="#2e7d32"/><ellipse cx="10.1" cy="63.8" rx="9" ry="3.8" transform="rotate(220.0 10.1 63.8)" fill="#3f9a47"/><ellipse cx="21.0" cy="61.5" rx="9" ry="3.8" transform="rotate(296.0 21.0 61.5)" fill="#2e7d32"/><ellipse cx="11.3" cy="71.8" rx="9" ry="3.8" transform="rotate(211.0 11.3 71.8)" fill="#3f9a47"/><ellipse cx="21.7" cy="67.9" rx="9" ry="3.8" transform="rotate(287.0 21.7 67.9)" fill="#2e7d32"/><ellipse cx="13.8" cy="79.6" rx="9" ry="3.8" transform="rotate(202.0 13.8 79.6)" fill="#3f9a47"/><ellipse cx="23.4" cy="74.1" rx="9" ry="3.8" transform="rotate(278.0 23.4 74.1)" fill="#2e7d32"/><ellipse cx="17.5" cy="86.9" rx="9" ry="3.8" transform="rotate(193.0 17.5 86.9)" fill="#3f9a47"/><ellipse cx="26.1" cy="80.0" rx="9" ry="3.8" transform="rotate(269.0 26.1 80.0)" fill="#2e7d32"/><ellipse cx="22.2" cy="93.6" rx="9" ry="3.8" transform="rotate(184.0 22.2 93.6)" fill="#3f9a47"/><ellipse cx="29.7" cy="85.3" rx="9" ry="3.8" transform="rotate(260.0 29.7 85.3)" fill="#2e7d32"/><ellipse cx="28.0" cy="99.4" rx="9" ry="3.8" transform="rotate(175.0 28.0 99.4)" fill="#3f9a47"/><ellipse cx="34.0" cy="90.1" rx="9" ry="3.8" transform="rotate(251.0 34.0 90.1)" fill="#2e7d32"/></svg></div>
+      <g class="ny-only" transform="translate(0 3)"><path d="M66 30 Q64 12 52 14 Q76 4 86 26 Z" fill="#d62828"/><ellipse cx="76" cy="28" rx="11" ry="3.6" transform="rotate(-14 76 28)" fill="#ffffff"/><circle cx="52" cy="14" r="4" fill="#ffffff"/></g></svg><svg class="wreath right" viewBox="-8 6 76 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M40.4 19.4 L37.6 21.0 L35.0 22.8 L32.4 24.8 L30.0 26.9 L27.8 29.2 L25.8 31.7 L23.9 34.3 L22.2 37.0 L20.7 39.8 L19.3 42.8 L18.3 45.8 L17.4 48.9 L16.7 52.0 L16.3 55.2 L16.0 58.4 L16.0 61.6 L16.3 64.8 L16.7 68.0 L17.4 71.1 L18.3 74.2 L19.3 77.2 L20.7 80.2 L22.2 83.0 L23.9 85.7 L25.8 88.3 L27.8 90.8 L30.0 93.1 L32.4 95.2 L35.0 97.2 L37.6 99.0 L40.4 100.6" stroke="#2f6b34" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="42.4" cy="11.8" rx="9" ry="3.8" transform="rotate(292.0 42.4 11.8)" fill="#3f9a47"/><ellipse cx="47.9" cy="21.4" rx="9" ry="3.8" transform="rotate(368.0 47.9 21.4)" fill="#2e7d32"/><ellipse cx="35.1" cy="15.5" rx="9" ry="3.8" transform="rotate(283.0 35.1 15.5)" fill="#3f9a47"/><ellipse cx="42.0" cy="24.1" rx="9" ry="3.8" transform="rotate(359.0 42.0 24.1)" fill="#2e7d32"/><ellipse cx="28.4" cy="20.2" rx="9" ry="3.8" transform="rotate(274.0 28.4 20.2)" fill="#3f9a47"/><ellipse cx="36.7" cy="27.7" rx="9" ry="3.8" transform="rotate(350.0 36.7 27.7)" fill="#2e7d32"/><ellipse cx="22.6" cy="26.0" rx="9" ry="3.8" transform="rotate(265.0 22.6 26.0)" fill="#3f9a47"/><ellipse cx="31.9" cy="32.0" rx="9" ry="3.8" transform="rotate(341.0 31.9 32.0)" fill="#2e7d32"/><ellipse cx="17.8" cy="32.6" rx="9" ry="3.8" transform="rotate(256.0 17.8 32.6)" fill="#3f9a47"/><ellipse cx="27.9" cy="37.1" rx="9" ry="3.8" transform="rotate(332.0 27.9 37.1)" fill="#2e7d32"/><ellipse cx="14.1" cy="39.8" rx="9" ry="3.8" transform="rotate(247.0 14.1 39.8)" fill="#3f9a47"/><ellipse cx="24.8" cy="42.7" rx="9" ry="3.8" transform="rotate(323.0 24.8 42.7)" fill="#2e7d32"/><ellipse cx="11.5" cy="47.6" rx="9" ry="3.8" transform="rotate(238.0 11.5 47.6)" fill="#3f9a47"/><ellipse cx="22.5" cy="48.7" rx="9" ry="3.8" transform="rotate(314.0 22.5 48.7)" fill="#2e7d32"/><ellipse cx="10.2" cy="55.6" rx="9" ry="3.8" transform="rotate(229.0 10.2 55.6)" fill="#3f9a47"/><ellipse cx="21.2" cy="55.0" rx="9" ry="3.8" transform="rotate(305.0 21.2 55.0)" fill="#2e7d32"/><ellipse cx="10.1" cy="63.8" rx="9" ry="3.8" transform="rotate(220.0 10.1 63.8)" fill="#3f9a47"/><ellipse cx="21.0" cy="61.5" rx="9" ry="3.8" transform="rotate(296.0 21.0 61.5)" fill="#2e7d32"/><ellipse cx="11.3" cy="71.8" rx="9" ry="3.8" transform="rotate(211.0 11.3 71.8)" fill="#3f9a47"/><ellipse cx="21.7" cy="67.9" rx="9" ry="3.8" transform="rotate(287.0 21.7 67.9)" fill="#2e7d32"/><ellipse cx="13.8" cy="79.6" rx="9" ry="3.8" transform="rotate(202.0 13.8 79.6)" fill="#3f9a47"/><ellipse cx="23.4" cy="74.1" rx="9" ry="3.8" transform="rotate(278.0 23.4 74.1)" fill="#2e7d32"/><ellipse cx="17.5" cy="86.9" rx="9" ry="3.8" transform="rotate(193.0 17.5 86.9)" fill="#3f9a47"/><ellipse cx="26.1" cy="80.0" rx="9" ry="3.8" transform="rotate(269.0 26.1 80.0)" fill="#2e7d32"/><ellipse cx="22.2" cy="93.6" rx="9" ry="3.8" transform="rotate(184.0 22.2 93.6)" fill="#3f9a47"/><ellipse cx="29.7" cy="85.3" rx="9" ry="3.8" transform="rotate(260.0 29.7 85.3)" fill="#2e7d32"/><ellipse cx="28.0" cy="99.4" rx="9" ry="3.8" transform="rotate(175.0 28.0 99.4)" fill="#3f9a47"/><ellipse cx="34.0" cy="90.1" rx="9" ry="3.8" transform="rotate(251.0 34.0 90.1)" fill="#2e7d32"/></svg></div>
+      <button class="onsen-btn" id="onsenBtn" hidden>♨️ Нырнуть в онсэн</button>
     </div>
   </div>
 
@@ -594,6 +886,7 @@
   <div class="click-counter" id="clickCounter" title="Нажатия и титул" hidden><span id="counterNum"></span><span class="counter-title" id="counterTitle"></span></div>
   <button class="ach-btn" id="achBtn" aria-label="Достижения" title="Достижения">🏆 <span id="achCount">0/0</span></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="onsen" role="dialog" aria-modal="true" aria-label="Онсэн" hidden></div>
   <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
     <div class="gate-card" id="gateAsk">
       <div class="gate-emoji">🧐</div>
@@ -2406,6 +2699,7 @@
         const rot0 = (Math.random() - 0.5) * 40;
         const rot1 = rot0 + (Math.random() - 0.5) * 60;
 
+        if (typeof el.animate !== 'function') { el.remove(); continue; }
         const anim = el.animate([
           { transform: 'translate(' + fromX + 'px, 0) rotate(' + rot0 + 'deg)' },
           { transform: 'translate(' + toX + 'px, ' + drift + 'px) rotate(' + rot1 + 'deg)' }
@@ -2615,11 +2909,18 @@
       { id: 'dark', e: '🕶️', n: 'Тёмная сторона', d: 'Нажать при включённой тёмной теме' },
       { id: 'curious', e: '🔍', n: 'Любопытный', d: 'Открыть список достижений' },
       { id: 'gallery', e: '🖼️', n: 'Любитель искусства', d: 'Открыть картинки по кнопке «?»' },
-      { id: 'gallery2', e: '🎞️', n: 'Кругозор', d: 'Увидеть бобра в апельсинах' },
+      { id: 'gallery2', e: '🎞️', n: 'Кругозор', d: 'Посмотреть вторую картинку' },
       { id: 'lishown', e: '📣', n: 'Деловое сообщение', d: 'Увидеть сообщение со ссылкой LinkedIn' },
       { id: 'networker', e: '🤝', n: 'Нетворкер', d: 'Перейти по ссылке LinkedIn' },
       { id: 'hr', e: '📎', n: 'Рекрутер', d: 'Открыть резюме по ссылке внизу' },
       // секретные
+      { id: 'onsen', e: '♨️', n: 'Нырнуть в онсэн', d: 'Войти в режим онсэна (доступен капибаре)' },
+      { id: 'drag', e: '🍊', n: 'Жонглёр мандаринами', d: 'Перетащить мандарин в онсэне' },
+      { id: 'frogs', e: '🐸', n: 'Лягушачий хор', d: 'Потрогать лягушек пять раз в онсэне', s: 1 },
+      { id: 'bath', e: '🛁', n: 'Банный день', d: 'Провести в онсэне две минуты', s: 1 },
+      { id: 'lanterns', e: '🏮', n: 'Хранитель огней', d: 'Зажечь или погасить фонари в онсэне 4 раза' },
+      { id: 'fireflies', e: '✨', n: 'Ловец светлячков', d: 'Поймать 5 светлячков в онсэне', s: 1 },
+      { id: 'koi', e: '🐟', n: 'Кормилец кои', d: 'Накормить карпов кои 10 раз: тыкай в воду, это крошки', s: 1 },
       { id: 'honest', e: '😇', n: 'Честная капибара', d: 'Признаться на входе, что вы уже капибара', s: 1 },
       { id: 'night', e: '🌙', n: 'Ночной жор', d: 'Нажать между полуночью и 5 утра', s: 1 },
       { id: 'morning', e: '🌅', n: 'Жаворонок', d: 'Нажать с 5 до 8 утра', s: 1 },
@@ -2628,8 +2929,8 @@
       { id: 'duck', e: '🦆', n: 'Утка или крокодил', d: 'Поймать в конфетти 🦆 или 🐊', s: 1 },
       { id: 'miss', e: '🙈', n: 'Мимо кассы', d: 'Ввести неверный промокод', s: 1 },
       { id: 'promo', e: '🎟️', n: 'По блату', d: 'Стать капибарой по промокоду', s: 1 },
-      { id: 'english', e: '🔤', n: 'о, вы из англии!', d: 'Ввести промокод по-английски', s: 1 },
-      { id: 'capy', e: '🦫', n: 'Один из 8,2 миллиарда', d: 'Стать капибарой по-настоящему', s: 1 },
+      { id: 'english', e: '🔤', n: 'Hello, capybara', d: 'Ввести промокод по-английски', s: 1 },
+      { id: 'capy', e: '🦫', n: 'Один из 8,2 миллиарда', d: 'Стать капибарой по-настоящему, по шансу 1 к 8,2 млрд. Бонус: не входит в общий счёт и не нужен для «Платины»', s: 1, x: 1 },
       { id: 'zen', e: '🧘', n: 'Созерцатель', d: 'Оставаться капибарой целую минуту', s: 1 },
       { id: 'rebirth', e: '♻️', n: 'Вторая жизнь', d: 'Сбросить игру промокодом', s: 1 },
       { id: 'dying', e: '🪫', n: 'На последнем издыхании', d: 'Заряд батареи меньше 10% или включён режим энергосбережения на iPhone', av: () => batteryDetectable() || isIOS() },
@@ -2637,7 +2938,12 @@
       // бонус (x): не входит в общий счёт и не нужно для «Платины»
       { id: 'gandalf', e: '🧙', n: 'Я был там, Гэндальф, я был там 3000 лет назад', d: 'Вернуться в игру после месяца без единого захода. Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
       { id: 'hacker', e: '👾', n: 'Хакер', d: 'Открыть панель разработчика (DevTools). Только на компьютере. Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1, av: () => !isMobileDevice() },
-      { id: 'suspicious', e: '🕵️', n: 'Подозрительная капибара', d: 'Обойти стартовый вопрос через консоль разработчика. Бонус: не входит в общий счёт и не нужен для «Платины»', s: 1, x: 1 }
+      { id: 'suspicious', e: '🕵️', n: 'Подозрительная капибара', d: 'Обойти стартовый вопрос через консоль разработчика. Бонус: не входит в общий счёт и не нужен для «Платины»', s: 1, x: 1 },
+      { id: 'newyear', e: '🎄', n: 'Новый год с капибарой', d: 'Нажать 31 декабря или 1 января. Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
+      { id: 'sunset', e: '🌇', n: 'Закат в онсэне', d: 'Зайти в онсэн вечером или на рассвете (5–8 и 17–21 час). Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
+      { id: 'sakura', e: '🌸', n: 'Сакура', d: 'Зайти в онсэн весной (март — май). Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
+      { id: 'fireworks', e: '🎆', n: 'Салют', d: 'Запустить салют в онсэне (тап по небу в новогоднем режиме). Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
+      { id: 'midnight', e: '🕛', n: 'Полночь в онсэне', d: 'Быть в онсэне в новогоднюю полночь. Бонус: не входит в общий счёт и не нужен для «Платины»', s: 1, x: 1 }
     ];
     const COUNT_ACH = [[1, 'first'], [10, 'ten'], [50, 'fifty'], [100, 'hundred'], [300, 'three'], [500, 'five'],
                        [1000, 'thousand'], [2000, 'twothousand'], [5000, 'fivethousand']];
@@ -2776,6 +3082,7 @@
       const h = dt.getHours();
       const wd = dt.getDay();
       if (h < 5) unlock('night');
+      if ((dt.getMonth() === 11 && dt.getDate() === 31) || (dt.getMonth() === 0 && dt.getDate() === 1)) unlock('newyear');
       if (h >= 5 && h < 8) unlock('morning');
       if (h >= 12 && h < 14) unlock('lunch');
       if (wd >= 1 && wd <= 5 && h >= 10 && h < 18) unlock('worktime');
@@ -2889,6 +3196,7 @@
       msg.classList.remove('feisty');
       setMessage('Поздравляем, теперь вы капибара, у вас лапки и вы больше не можете капибаризировать других.');
       capyImg.classList.add('visible');
+      onsenBtn.hidden = false;
       btn.disabled = true;
       zeroHint.hidden = true;
       lockPromoUI();
@@ -2943,11 +3251,11 @@
         if (!forcedByHash) { state.c = true; saveState(); unlock('capy'); }
         showCapybaraUI(true);
       } else {
-        const nextBtn = getRandomItem(buttonLabels, lastBtnIndex);
+        const nextBtn = (NY && Math.random() < 0.25) ? { text: nyLabels[Math.floor(Math.random() * nyLabels.length)], index: lastBtnIndex } : getRandomItem(buttonLabels, lastBtnIndex);
         lastBtnIndex = nextBtn.index;
         btn.textContent = nextBtn.text;
 
-        const nextMsg = getRandomItem(successMessages, lastMsgIndex);
+        const nextMsg = (NY && Math.random() < 0.25) ? { text: nyMessages[Math.floor(Math.random() * nyMessages.length)], index: lastMsgIndex } : getRandomItem(successMessages, lastMsgIndex);
         lastMsgIndex = nextMsg.index;
 
         setRandomMessageGradient();
@@ -3070,12 +3378,15 @@
     const RESET_HASHES = ["5055266527695949_3694746831822846", "7524203659011554_6257709485871434"];
     const RESET_CLEARS_COUNTER = true;   // false: сброс промокодом не трогает счётчик нажатий
     const PROMO_LOCKED_HINT = 'Вы уже капибара — новые промокоды не нужны.';
+    const NY_PROMO_HASHES = ["448685984000084_646285206290801"];
+    function isNyCode(text) { return NY_PROMO_HASHES.indexOf(promoHash(text.trim().toLowerCase())) !== -1; }
+    function isSpecialCode(text) { return isResetCode(text) || isNyCode(text); }
     function isResetCode(text) { return RESET_HASHES.indexOf(promoHash(text.trim().toLowerCase())) !== -1; }
     // в состоянии «капибара» поле ввода открыто, а кнопка отправки активна только для промокода сброса
     function lockPromoUI() {
       clearTimeout(promoTimer);
       promoInput.disabled = false;
-      promoBtn.disabled = !isResetCode(promoInput.value);
+      promoBtn.disabled = !isSpecialCode(promoInput.value);
       setPromoHint(PROMO_LOCKED_HINT, false);
     }
     promoForm.addEventListener('submit', (e) => {
@@ -3083,6 +3394,7 @@
       const norm = promoInput.value.trim().toLowerCase();
       if (!norm) return;
       if (RESET_HASHES.indexOf(promoHash(norm)) !== -1) { doReset(); return; }
+      if (NY_PROMO_HASHES.indexOf(promoHash(norm)) !== -1) { activateNewYear(); return; }
       if (capyLocked || state.c) return;
       if (PROMO_HASHES.indexOf(promoHash(norm)) !== -1) {
         state.c = true;
@@ -3110,12 +3422,30 @@
     // проверка «на лету»: пока пользователь печатает, решаем, включать ли кнопку отправки
     promoInput.addEventListener('input', () => {
       if (!(capyLocked || state.c)) return;
-      const ok = isResetCode(promoInput.value);
-      promoBtn.disabled = !ok;
-      setPromoHint(ok ? 'Промокод сброса распознан. Нажмите →, чтобы начать заново.' : PROMO_LOCKED_HINT, false);
+      const reset = isResetCode(promoInput.value);
+      const ny = !reset && isNyCode(promoInput.value);
+      promoBtn.disabled = !(reset || ny);
+      setPromoHint(reset ? 'Промокод сброса распознан. Нажмите →, чтобы начать заново.' :
+        (ny ? 'Промокод распознан. Нажмите →, чтобы включить новогодний режим.' : PROMO_LOCKED_HINT), false);
     });
 
+    function activateNewYear() {
+      clearTimeout(promoTimer);
+      setNyForced(true);
+      NY = true;
+      applyNewYear();
+      promoInput.value = '';
+      if (capyLocked || state.c) lockPromoUI();
+      showToast('🎄 Новогодний режим включён');
+      setPromoHint('Новогодний режим включён. С наступающим!', false);
+      promoTimer = setTimeout(() => setPromoHint((capyLocked || state.c) ? PROMO_LOCKED_HINT : PROMO_DEFAULT_HINT, false), 4500);
+    }
+
     function doReset() {
+      const wasNy = NY;
+      setNyForced(false);                       // СБРОС снимает и ручное включение новогоднего режима
+      NY = location.hash === '#ny' || NY_AUTO;  // дальше — только автоматика по датам
+      applyNewYear();
       clearTimeout(promoTimer);
       state.c = false;
       unlock('rebirth');
@@ -3129,6 +3459,8 @@
       btn.disabled = false;
       btn.textContent = 'Нажать';
       capyImg.classList.remove('visible');
+      closeOnsen();
+      onsenBtn.hidden = true;
       result.classList.remove('show');
       msg.classList.remove('feisty');
       msg.textContent = '';
@@ -3138,7 +3470,7 @@
       promoInput.blur();
       updateCounter();
       if (RESET_CLEARS_COUNTER) { clearConsent(); showGate(); }   // новая игра — снова стартовый вопрос
-      setPromoHint('Игра сброшена. Можно капибаризировать заново.', false);
+      setPromoHint('Игра сброшена. Можно капибаризировать заново.' + (wasNy && !NY ? ' Новогодний режим выключен.' : ''), false);
       promoTimer = setTimeout(() => setPromoHint(PROMO_DEFAULT_HINT, false), 4500);
     }
 
@@ -3193,6 +3525,729 @@
       if (state.n > 0 || state.c) { giveConsent(); return; }
       if (!consentGiven()) showGate();
     }
+
+    // ---------- Новогодний режим ----------
+    // автоматически с 20 декабря по 10 января; промокод ОЛИВЬЕ включает вручную; СБРОС возвращает к автоматике
+    const NY_AUTO = (function () {
+      const d = new Date();
+      const m = d.getMonth(), day = d.getDate();
+      return (m === 11 && day >= 20) || (m === 0 && day <= 10);
+    })();
+    const NY_FORCE_KEY = 'capy_ny_forced';
+    function nyForced() {
+      try { if (localStorage.getItem(NY_FORCE_KEY) === '1') return true; } catch (e) {}
+      return readCookie(NY_FORCE_KEY) === '1';
+    }
+    function setNyForced(on) {
+      try { if (on) localStorage.setItem(NY_FORCE_KEY, '1'); else localStorage.removeItem(NY_FORCE_KEY); } catch (e) {}
+      try { document.cookie = NY_FORCE_KEY + '=' + (on ? '1; max-age=315360000' : '; max-age=0') + '; path=/; SameSite=Lax'; } catch (e) {}
+    }
+    // для проверки: #ny в адресе тоже включает режим
+    let NY = location.hash === '#ny' || NY_AUTO || nyForced();
+    const REDUCED_MOTION = (function () {
+      try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+    })();
+    const nyMessages = [
+      'Кто-то загадал на Новый год: «Чтобы все дедлайны остались в прошлом». Капибара загадала: «Чтобы в пруду было тепло».',
+      'Новая капибара поставила ёлку из камышей. Игрушки: мандарины. Гирлянда: светлячки.',
+      'Дед Мороз спросил капибару, что она хочет в подарок. Она ответила: «Ничего. Вот это и есть подарок».',
+      'Чей-то отдел устроил новогодний корпоратив в онсэне. Оливье плавал, но никто не жаловался.',
+      'Кто-то загрузил в прод новогоднее настроение. Откатов не планируется до 10 января.',
+      'Новая капибара считает, что салат оливье — это мандарин, который ушёл в отпуск в майонез.',
+      'Чей-то KPI на январь: «Ничего не делать, но празднично». Уже выполнено.',
+      'Кто-то включил режим «новогодние каникулы». Ответ на все письма: «Хрум, увидимся после 10-го».',
+      'Новая капибара загадала желание под бой курантов. Желание: ещё один мандарин. Сбылось мгновенно.',
+      'Чей-то мандарин на голове превратился в новогодний шар. Ёлка в шоке: её заменили.',
+      'Кто-то сделал git tag v2027.0-хрум. Релиз «Новый год» прошёл без откатов.',
+      'Новая капибара подарила утке шапку Деда Мороза. Утка теперь главная на пруду.',
+      'Чей-то будильник на 2 января отменён навсегда. Вселенная одобрила.',
+      'Снег идёт, мандарины падают, капибара лежит. Классический новогодний сюжет.'
+    ];
+    const nyLabels = [
+      'Загадать желание мандарином', 'Включить гирлянду чилла', 'Поздравить утку', 'Нарядить ёлку из камышей',
+      'Достать оливье из онсэна', 'Хлопнуть мандариновым шампанским', 'Встретить Новый год лёжа', 'Открыть подарок «ничего»'
+    ];
+
+    function buildGarland() {
+      let g = document.getElementById('garland');
+      if (!g) {
+        g = document.createElement('div');
+        g.id = 'garland';
+        g.className = 'garland';
+        g.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(g);
+      }
+      const W = window.innerWidth;
+      const n = Math.max(4, Math.round(W / 90));
+      const seg = W / n;
+      const colors = ['#ff4d4d', '#ffb020', '#4cd964', '#4aa8ff', '#c86bff'];
+      let wire = 'M0 2';
+      let bulbs = '';
+      for (let i = 0; i < n; i++) {
+        const x1 = (i + 1) * seg;
+        const xm = i * seg + seg / 2;
+        wire += ' Q' + xm.toFixed(1) + ' 16 ' + x1.toFixed(1) + ' 2';
+        const c = colors[i % colors.length];
+        bulbs += '<circle class="bulb" cx="' + xm.toFixed(1) + '" cy="13" r="4" fill="' + c + '" style="color:' + c +
+          ';filter:drop-shadow(0 0 3px ' + c + ');animation-delay:' + ((i % 5) * 0.3).toFixed(1) + 's"/>';
+      }
+      g.innerHTML = '<svg viewBox="0 0 ' + W + ' 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="' + wire + '" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>' + bulbs + '</svg>';
+    }
+    const snowChars = ['❄️', '❄️', '❄️', '🍊', '✨'];
+    function spawnSnow() {
+      if (document.hidden) return;
+      const ch = snowChars[Math.floor(Math.random() * snowChars.length)];
+      particles.push({
+        x: Math.random() * canvas.width, y: -24,
+        vx: (Math.random() - 0.5) * 0.7, vy: 0.6 + Math.random() * 0.9, g: 0.001,
+        size: 14 + Math.random() * 12, color: '#fff', hueShift: 0,
+        rotation: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 2,
+        flipSpeed: 0, flipPhase: 0, alpha: 0.35 + Math.random() * 0.3, decay: 0,
+        ambient: true, ny: true, type: 'emoji', emoji: ch
+      });
+      if (!animFrame) updateConfetti();
+    }
+    let snowTimer = null;
+    // приводит страницу в соответствие с текущим значением NY (можно вызывать сколько угодно раз)
+    function applyNewYear() {
+      document.documentElement.classList.toggle('ny', NY);
+      if (NY) {
+        buildGarland();
+        if (!REDUCED_MOTION && !snowTimer) snowTimer = setInterval(spawnSnow, 550);
+      } else {
+        const g = document.getElementById('garland');
+        if (g) g.remove();
+        clearInterval(snowTimer);
+        snowTimer = null;
+        particles = particles.filter(p => !p.ny);
+      }
+    }
+    function initNewYear() {
+      let rt = null;
+      window.addEventListener('resize', () => { if (!NY) return; clearTimeout(rt); rt = setTimeout(buildGarland, 200); });
+      applyNewYear();
+      if (!NY) return;
+      try {
+        if (localStorage.getItem('capy_ny_seen') !== todayKey()) {
+          localStorage.setItem('capy_ny_seen', todayKey());
+          setTimeout(() => showToast('🎄 Включён новогодний режим'), 1200);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- Режим онсэна (для капибары) ----------
+    const onsen = document.getElementById('onsen');
+    const onsenBtn = document.getElementById('onsenBtn');
+    let onsenBuilt = false;
+    let onsenOpen = false;
+    let onRaf = 0;
+    let onItems = [];
+    let onTimers = [];
+    let onFrogTaps = 0;
+    let onAudio = null;
+    let onMaster = null;
+    let onMuted = false;
+    try { onMuted = localStorage.getItem('capy_mute') === '1'; } catch (e) {}
+    function onEl(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    }
+
+    // --- звук: вода, пузырьки, лягушки, утки (всё синтезируется) ---
+    function onAudioStart() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ac = new AC();
+        onAudio = ac;
+        try { ac.resume(); } catch (e) {}
+        onMaster = ac.createGain();
+        onMaster.gain.value = onMuted ? 0 : 0.8;
+        onMaster.connect(ac.destination);
+        // тёплый шум воды: коричневый шум через фильтр, громкость плавно «дышит»
+        const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+        const d = nb.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < d.length; i++) {
+          last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+          d[i] = last * 3.5;
+        }
+        const src = ac.createBufferSource();
+        src.buffer = nb;
+        src.loop = true;
+        const lp = ac.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 700;
+        const g = ac.createGain();
+        g.gain.value = 0.35;
+        const lfo = ac.createOscillator();
+        lfo.frequency.value = 0.18;
+        const lg = ac.createGain();
+        lg.gain.value = 0.12;
+        lfo.connect(lg);
+        lg.connect(g.gain);
+        src.connect(lp);
+        lp.connect(g);
+        g.connect(onMaster);
+        src.start();
+        lfo.start();
+      } catch (e) {}
+    }
+    function onAudioStop() {
+      try { if (onAudio) onAudio.close(); } catch (e) {}
+      onAudio = null;
+      onMaster = null;
+    }
+    function onBlip(type, f0, f1, dur, vol, filt) {
+      if (!onAudio || onMuted) return;
+      try {
+        const ac = onAudio, t = ac.currentTime;
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f0, t);
+        o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        let node = o;
+        if (filt) {
+          const f = ac.createBiquadFilter();
+          f.type = 'lowpass';
+          f.frequency.value = filt;
+          o.connect(f);
+          node = f;
+        }
+        node.connect(g);
+        g.connect(onMaster);
+        o.start(t);
+        o.stop(t + dur + 0.03);
+      } catch (e) {}
+    }
+    function onBubble() { const f = 280 + Math.random() * 320; onBlip('sine', f, f * 1.8, 0.12, 0.18); }
+    function onCroak() { onBlip('square', 150, 105, 0.11, 0.2, 900); setTimeout(() => onBlip('square', 140, 100, 0.12, 0.2, 900), 140); }
+    function onQuack() { onBlip('sawtooth', 520, 260, 0.2, 0.18, 2500); }
+    function onMunch() { onBlip('sine', 210, 120, 0.1, 0.25); setTimeout(() => onBlip('sine', 190, 110, 0.1, 0.25), 130); }
+
+    // ---------- векторная графика онсэна ----------
+    const ON_SVG = {
+      man: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ef7600"/></radialGradient></defs><ellipse cx="24" cy="28" rx="19" ry="17" fill="url(#mg)"/><ellipse cx="17" cy="21" rx="5" ry="3" fill="#fff" opacity=".4" transform="rotate(-25 17 21)"/><rect x="22.8" y="8" width="2.6" height="7" rx="1.2" fill="#6b8e23"/><path d="M24 12 Q31 3 40 8 Q33 15 24 12Z" fill="#3aa04a"/></svg>`,
+      lantern: `<svg viewBox="0 0 40 66" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="2" width="12" height="5" rx="2" fill="#3b2a1a"/><ellipse cx="20" cy="30" rx="16" ry="22" fill="#e2392f"/><ellipse cx="20" cy="30" rx="9" ry="22" fill="#ffc878" opacity=".4"/><path d="M5 20 Q20 27 35 20 M4 30 Q20 38 36 30 M5 40 Q20 47 35 40" stroke="#a31d18" stroke-width="1.5" fill="none"/><rect x="14" y="50" width="12" height="5" rx="2" fill="#3b2a1a"/><path d="M20 55 L20 63" stroke="#e2b93b" stroke-width="2"/></svg>`,
+      rock: `<svg viewBox="0 0 170 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8990"/><stop offset=".55" stop-color="#4b5961"/><stop offset="1" stop-color="#2c373d"/></linearGradient></defs><path d="M0 84 L0 62 Q8 30 44 22 Q64 6 98 14 Q140 18 156 46 Q170 62 170 84Z" fill="url(#rk)"/><path d="M30 34 Q58 14 100 20 Q70 24 44 40Z" fill="#fff" opacity=".12"/><path d="M40 24 Q64 8 96 16 Q112 22 120 30 Q96 24 70 28 Q52 30 40 24Z" fill="#4f9a55"/><path d="M60 19 Q80 12 100 18" stroke="#86d08a" stroke-width="2" fill="none" opacity=".7"/></svg>`,
+      koi: `<svg viewBox="0 0 70 30" xmlns="http://www.w3.org/2000/svg"><path d="M12 15 Q0 4 3 1 Q15 7 20 15 Q15 23 3 29 Q0 26 12 15Z" fill="#ffc9a0" opacity=".9"/><ellipse cx="38" cy="15" rx="28" ry="10" fill="#fff4ea"/><ellipse cx="33" cy="11" rx="9" ry="4.5" fill="#ff7a1a"/><ellipse cx="46" cy="19" rx="7" ry="3.8" fill="#ff7a1a"/><ellipse cx="58" cy="13" rx="6" ry="4" fill="#e8402a"/><circle cx="63" cy="11.5" r="1.5" fill="#222"/><circle cx="63" cy="18.5" r="1.5" fill="#222"/><path d="M50 6 Q54 0 58 5Z" fill="#ffd8bd"/><path d="M50 24 Q54 30 58 25Z" fill="#ffd8bd"/></svg>`,
+      lotus: `<svg viewBox="0 0 70 40" xmlns="http://www.w3.org/2000/svg"><ellipse cx="35" cy="31" rx="30" ry="9" fill="#2f8f55"/><path d="M35 31 L60 25 L35 23Z" fill="#1e6a3c" opacity=".7"/><path d="M35 27 Q26 15 35 4 Q44 15 35 27Z" fill="#ff9ec4"/><path d="M35 27 Q19 21 22 10 Q34 15 35 27Z" fill="#ff7fb0"/><path d="M35 27 Q51 21 48 10 Q36 15 35 27Z" fill="#ff7fb0"/><circle cx="35" cy="23" r="2.2" fill="#ffd23f"/></svg>`
+    };
+
+    // --- сцена ---
+    function onFloat(text, x, y) {
+      const f = onEl('div', 'on-float', text);
+      f.style.left = x + 'px';
+      f.style.top = y + 'px';
+      onsen.appendChild(f);
+      setTimeout(() => f.remove(), 1400);
+    }
+    function onRipple(x, y) {
+      const r = onEl('div', 'on-ripple');
+      r.style.left = x + 'px';
+      r.style.top = y + 'px';
+      onsen.appendChild(r);
+      setTimeout(() => r.remove(), 1200);
+    }
+    function onAnim(el, cls) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 600);
+    }
+    function onBindMandarin(it) {
+      const el = it.el;
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        it.drag = true;
+        it.ox = e.clientX - it.x;
+        it.oy = e.clientY - it.y;
+        el.classList.add('drag');
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        unlock('drag');
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!it.drag) return;
+        const nx = e.clientX - it.ox, ny = e.clientY - it.oy;
+        it.vx = (nx - it.x) * 0.6;
+        it.vy = (ny - it.y) * 0.6;
+        it.x = nx;
+        it.y = ny;
+      });
+      const end = () => {
+        if (!it.drag) return;
+        it.drag = false;
+        el.classList.remove('drag');
+        it.vx = Math.max(-6, Math.min(6, it.vx));
+        it.vy = Math.max(-6, Math.min(6, it.vy));
+      };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    }
+    // --- ноты воды, салют, корм для кои ---
+    const ON_HASH = location.hash;
+    const ON_SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880];   // пентатоника
+    let onKoi = [];
+    let onFood = [];
+    let onKoiEaten = 0;
+    let onFliesCaught = 0;
+    let onLanternTaps = 0;
+    function onPhase() {
+      if (ON_HASH === '#day') return 'day';
+      if (ON_HASH === '#dusk') return 'dusk';
+      if (ON_HASH === '#night') return 'night';
+      const h = new Date().getHours();
+      if (h >= 21 || h < 5) return 'night';
+      if (h >= 8 && h < 17) return 'day';
+      return 'dusk';
+    }
+    function onSpring() {
+      if (ON_HASH === '#spring') return true;
+      const m = new Date().getMonth();
+      return m >= 2 && m <= 4;
+    }
+    function onNote(x) {
+      if (!onAudio || onMuted) return;
+      try {
+        const f = ON_SCALE[Math.max(0, Math.min(9, Math.floor(x / window.innerWidth * 10)))];
+        const ac = onAudio, t = ac.currentTime;
+        [[f, 0.22], [f * 2, 0.07]].forEach(pr => {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.value = pr[0];
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(pr[1], t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+          o.connect(g);
+          g.connect(onMaster);
+          o.start(t);
+          o.stop(t + 1.5);
+        });
+      } catch (e) {}
+    }
+    function onBoom() {
+      if (!onAudio || onMuted) return;
+      try {
+        const ac = onAudio, t = ac.currentTime;
+        const len = Math.floor(ac.sampleRate * 0.5);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const lp = ac.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 700;
+        const g = ac.createGain();
+        g.gain.value = 0.5;
+        src.connect(lp);
+        lp.connect(g);
+        g.connect(onMaster);
+        src.start(t);
+      } catch (e) {}
+    }
+    function onBurst(x, y) {
+      const hue = Math.floor(Math.random() * 360);
+      const n = 24;
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2 + Math.random() * 0.2;
+        const rad = 50 + Math.random() * 60;
+        const pt = onEl('div', 'on-fw');
+        pt.style.left = x + 'px';
+        pt.style.top = y + 'px';
+        pt.style.setProperty('--dx', (Math.cos(ang) * rad) + 'px');
+        pt.style.setProperty('--dy', (Math.sin(ang) * rad) + 'px');
+        pt.style.setProperty('--c', 'hsl(' + ((hue + Math.random() * 40) % 360) + ',100%,65%)');
+        onsen.appendChild(pt);
+        setTimeout(() => pt.remove(), 1500);
+      }
+      onBoom();
+    }
+    function onLaunch(x, y) {
+      const H = window.innerHeight;
+      const r = onEl('div', 'on-rocket');
+      r.style.left = x + 'px';
+      r.style.top = (H * 0.3) + 'px';
+      onsen.appendChild(r);
+      onBlip('sawtooth', 300, 900, 0.5, 0.06, 1800);
+      requestAnimationFrame(() => requestAnimationFrame(() => { r.style.transform = 'translateY(' + (y - H * 0.3) + 'px)'; }));
+      setTimeout(() => { r.remove(); if (onsenOpen) onBurst(x, y); }, 560);
+    }
+    function onMidnightCheck() {
+      const d = new Date();
+      const mid = (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() === 23 && d.getMinutes() >= 59) ||
+                  (d.getMonth() === 0 && d.getDate() === 1 && d.getHours() === 0 && d.getMinutes() < 5);
+      const forced = ON_HASH === '#fireworks';
+      if (!((NY && mid) || forced)) return;
+      if (NY && mid) unlock('midnight');
+      if (Math.random() < 0.7) {
+        const W = window.innerWidth, H = window.innerHeight;
+        onLaunch(W * (0.1 + Math.random() * 0.8), H * (0.06 + Math.random() * 0.2));
+      }
+    }
+    function onDropFood(x, y) {
+      if (onFood.length >= 10) return;
+      const el = onEl('div', 'on-food');
+      el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      onsen.appendChild(el);
+      onFood.push({ el: el, x: x, y: y, t: Date.now() });
+    }
+    function onKoiStep(W, H) {
+      const now = Date.now();
+      onFood = onFood.filter(f => { if (now - f.t > 25000) { f.el.remove(); return false; } return true; });
+      onKoi.forEach(k => {
+        let tgt = null, best = 1e9;
+        onFood.forEach(f => { const dd = Math.hypot(f.x - k.x, f.y - k.y); if (dd < best) { best = dd; tgt = f; } });
+        let tx, ty, sp;
+        if (tgt) {
+          tx = tgt.x; ty = tgt.y; sp = 2.2;
+          if (best < 20) {
+            tgt.el.remove();
+            onFood = onFood.filter(f => f !== tgt);
+            onKoiEaten++;
+            onBlip('sine', 200, 90, 0.1, 0.2);
+            onFloat('ням', k.x, k.y - 10);
+            if (onKoiEaten >= 10) unlock('koi');
+          }
+        } else {
+          if (now > k.next || Math.hypot(k.tx - k.x, k.ty - k.y) < 30) {
+            k.tx = 40 + Math.random() * Math.max(40, W - 80);
+            k.ty = H * 0.38 + Math.random() * (H * 0.5);
+            k.next = now + 3000 + Math.random() * 4000;
+          }
+          tx = k.tx; ty = k.ty; sp = 0.6;
+        }
+        let diff = Math.atan2(ty - k.y, tx - k.x) - k.ang;
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        k.ang += Math.max(-0.05, Math.min(0.05, diff));
+        k.x += Math.cos(k.ang) * sp;
+        k.y += Math.sin(k.ang) * sp;
+        k.el.style.transform = 'translate(' + (k.x - k.w / 2).toFixed(1) + 'px,' + (k.y - k.h / 2).toFixed(1) + 'px) rotate(' + k.ang.toFixed(3) + 'rad)';
+      });
+    }
+
+    function buildOnsen() {
+      if (onsenBuilt) return;
+      onsenBuilt = true;
+      const W = window.innerWidth, H = window.innerHeight;
+      // небо: звёзды, луна, горы
+      for (let i = 0; i < 38; i++) {
+        const st = onEl('div', 'on-star');
+        st.style.left = (Math.random() * 100) + '%';
+        st.style.top = (Math.random() * 26) + '%';
+        st.style.animationDelay = (-Math.random() * 3) + 's';
+        if (Math.random() < 0.25) { st.style.width = '3px'; st.style.height = '3px'; }
+        onsen.appendChild(st);
+      }
+      onsen.appendChild(onEl('div', 'on-moon'));
+      onsen.appendChild(onEl('div', 'on-sun'));
+      [[7, 70, -10], [13, 95, -45], [19, 55, -25]].forEach(c => {
+        const cl = onEl('div', 'on-cloud');
+        cl.style.top = c[0] + '%';
+        cl.style.animationDuration = c[1] + 's';
+        cl.style.animationDelay = c[2] + 's';
+        onsen.appendChild(cl);
+      });
+      const hills = onEl('div', 'on-hills');
+      hills.innerHTML = '<svg viewBox="0 0 400 100" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+        '<path class="h1" d="M0 100 L0 58 Q40 28 90 54 T180 48 T280 36 T400 56 L400 100Z"/>' +
+        '<path class="h2" d="M0 100 L0 76 Q60 54 120 72 T240 66 T400 78 L400 100Z"/></svg>';
+      onsen.appendChild(hills);
+      // бамбук по краям
+      [[2.5, 26], [6, 21], [9.5, 29], [90, 28], [93.5, 22], [97, 26]].forEach((b, i) => {
+        const bm = onEl('div', 'on-bamboo');
+        bm.style.left = b[0] + '%';
+        bm.style.height = b[1] + 'vh';
+        bm.style.animationDelay = (-i * 0.9) + 's';
+        onsen.appendChild(bm);
+      });
+      // фонари
+      [['left:22%', '0s'], ['right:25%', '-2.4s']].forEach(l => {
+        const lan = onEl('div', 'on-lantern');
+        lan.innerHTML = ON_SVG.lantern;
+        lan.style.cssText += l[0] + ';top:46px;animation-delay:' + l[1];
+        lan.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          lan.classList.toggle('lit');
+          onBlip('square', 900, 700, 0.05, 0.05, 2500);
+          onLanternTaps++;
+          if (onLanternTaps >= 4) unlock('lanterns');
+        });
+        onsen.appendChild(lan);
+      });
+      onsen.appendChild(onEl('div', 'on-water'));
+      onsen.appendChild(onEl('div', 'on-reflect'));
+      // блики на воде, кувшинки, светлячки
+      for (let i = 0; i < 24; i++) {
+        const gl = onEl('div', 'on-glint');
+        gl.style.left = (Math.random() * 100) + '%';
+        gl.style.top = (32 + Math.random() * 62) + '%';
+        gl.style.animationDelay = (-Math.random() * 3) + 's';
+        onsen.appendChild(gl);
+      }
+      [[14, 40], [74, 52], [40, 68]].forEach((l, i) => {
+        const lo = onEl('div', 'on-lotus');
+        lo.style.left = l[0] + '%';
+        lo.style.top = l[1] + '%';
+        lo.style.animationDelay = (-i * 3) + 's';
+        lo.innerHTML = ON_SVG.lotus;
+        onsen.appendChild(lo);
+      });
+      for (let i = 0; i < 12; i++) {
+        const fl = onEl('div', 'on-fly');
+        fl.style.left = (6 + Math.random() * 88) + '%';
+        fl.style.top = (10 + Math.random() * 46) + '%';
+        fl.style.setProperty('--x', ((Math.random() - 0.5) * 90) + 'px');
+        fl.style.setProperty('--y', ((Math.random() - 0.5) * 70) + 'px');
+        fl.style.setProperty('--d', (6 + Math.random() * 6) + 's');
+        fl.style.animationDelay = (-Math.random() * 6) + 's, ' + (-Math.random() * 2) + 's';
+        fl.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          if (fl.classList.contains('caught')) return;
+          fl.classList.add('caught');
+          onFloat('✨', e.clientX, e.clientY - 10);
+          onBlip('sine', 900, 1500, 0.1, 0.12);
+          onFliesCaught++;
+          if (onFliesCaught >= 5) unlock('fireflies');
+          setTimeout(() => fl.classList.remove('caught'), 7000);
+        });
+        onsen.appendChild(fl);
+      }
+      // карпы кои
+      for (let i = 0; i < 3; i++) {
+        const el = onEl('div', 'on-koi');
+        const w = 52 + Math.random() * 16;
+        el.style.width = w + 'px';
+        el.style.height = (w * 30 / 70) + 'px';
+        el.innerHTML = ON_SVG.koi;
+        onsen.appendChild(el);
+        onKoi.push({
+          el: el, w: w, h: w * 30 / 70, ang: Math.random() * 6.28,
+          x: 40 + Math.random() * Math.max(40, W - 80), y: H * 0.4 + Math.random() * H * 0.4,
+          tx: 0, ty: 0, next: 0
+        });
+      }
+      // лепестки сакуры (видны весной)
+      for (let i = 0; i < 20; i++) {
+        const pt = onEl('div', 'on-petal');
+        pt.style.left = (Math.random() * 100) + '%';
+        pt.style.animationDuration = (9 + Math.random() * 7) + 's';
+        pt.style.animationDelay = (-Math.random() * 14) + 's';
+        onsen.appendChild(pt);
+      }
+      const steam = onEl('div', 'on-steam');
+      for (let i = 0; i < 8; i++) {
+        const sp = onEl('span');
+        sp.style.left = (4 + i * 12) + '%';
+        sp.style.animationDelay = (-i * 1.1) + 's';
+        sp.style.animationDuration = (7 + Math.random() * 4) + 's';
+        steam.appendChild(sp);
+      }
+      onsen.appendChild(steam);
+
+      // капибара в воде
+      const cw = onEl('div', 'on-capy');
+      const clone = document.getElementById('capybara-img').cloneNode(true);
+      clone.removeAttribute('id');
+      cw.appendChild(clone);
+      const ring1 = onEl('div', 'on-ring');
+      const ring2 = onEl('div', 'on-ring');
+      ring2.style.animationDelay = '-2s';
+      cw.appendChild(ring1);
+      cw.appendChild(ring2);
+      cw.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        onMunch();
+        onFloat(['хрум', 'хрум-хрум', '💚', 'чилл'][Math.floor(Math.random() * 4)], e.clientX, e.clientY - 10);
+      });
+      onsen.appendChild(cw);
+
+      // камни и лягушки
+      const rl = onEl('div', 'on-rock'); rl.style.left = '-34px'; rl.innerHTML = ON_SVG.rock;
+      const rr = onEl('div', 'on-rock flip'); rr.style.right = '-34px'; rr.innerHTML = ON_SVG.rock;
+      onsen.appendChild(rl);
+      onsen.appendChild(rr);
+      [['left:20px'], ['left:84px'], ['right:44px']].forEach(pos => {
+        const fr = onEl('div', 'on-frog');
+        fr.textContent = '🐸';
+        fr.style.cssText += pos[0];
+        fr.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          onCroak();
+          onAnim(fr, 'jump');
+          onFloat('ква', e.clientX, e.clientY - 20);
+          onFrogTaps++;
+          if (onFrogTaps >= 5) unlock('frogs');
+        });
+        onsen.appendChild(fr);
+      });
+
+      // утки
+      [[36, 34, 0], [52, 27, -9], [66, 40, -20]].forEach(d => {
+        const duck = onEl('div', 'on-duck');
+        duck.style.top = d[0] + '%';
+        duck.style.setProperty('--dur', d[1] + 's');
+        duck.style.setProperty('--delay', d[2] + 's');
+        const dk = onEl('span');
+        dk.textContent = '🦆';
+        duck.appendChild(dk);
+        duck.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          onQuack();
+          onAnim(duck, 'hop');
+          onFloat('кря', e.clientX, e.clientY - 20);
+        });
+        onsen.appendChild(duck);
+      });
+
+      // мандарины
+      for (let i = 0; i < 7; i++) {
+        const el = onEl('div', 'on-man');
+        const inner = onEl('span', 'on-man-i');
+        inner.innerHTML = ON_SVG.man;
+        inner.style.animationDelay = (-Math.random() * 3) + 's';
+        el.appendChild(inner);
+        onsen.appendChild(el);
+        const it = {
+          el: el, drag: false,
+          x: 20 + Math.random() * Math.max(40, W - 80),
+          y: H * 0.34 + Math.random() * Math.max(40, H * 0.5),
+          vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8
+        };
+        onBindMandarin(it);
+        onItems.push(it);
+      }
+
+      {
+        for (let i = 0; i < 16; i++) {
+          const sn = onEl('div', 'on-snow', '❄️');
+          sn.style.left = (Math.random() * 100) + '%';
+          sn.style.animationDuration = (8 + Math.random() * 6) + 's';
+          sn.style.animationDelay = (-Math.random() * 12) + 's';
+          sn.style.fontSize = (12 + Math.random() * 10) + 'px';
+          onsen.appendChild(sn);
+        }
+      }
+      onsen.appendChild(onEl('div', 'on-hint', 'Тяни мандарины, лови светлячков, зажигай фонари. Вода играет, а карпам нужны крошки.'));
+      const exit = onEl('button', 'on-btn on-exit', '← Выйти');
+      exit.id = 'onExit';
+      exit.addEventListener('click', closeOnsen);
+      const mute = onEl('button', 'on-btn on-mute', onMuted ? '🔇' : '🔊');
+      mute.setAttribute('aria-label', 'Звук');
+      mute.addEventListener('click', () => {
+        onMuted = !onMuted;
+        mute.textContent = onMuted ? '🔇' : '🔊';
+        if (onMaster) onMaster.gain.value = onMuted ? 0 : 0.8;
+        try { localStorage.setItem('capy_mute', onMuted ? '1' : '0'); } catch (e) {}
+      });
+      onsen.appendChild(exit);
+      onsen.appendChild(mute);
+
+      // круги на воде по касанию
+      onsen.addEventListener('pointerdown', (e) => {
+        if (e.target.closest && e.target.closest('.on-btn')) return;
+        if (e.clientY < window.innerHeight * 0.3) {
+          if (NY) { onLaunch(e.clientX, e.clientY); unlock('fireworks'); }   // тап по небу: салют
+          return;
+        }
+        onRipple(e.clientX, e.clientY);
+        onNote(e.clientX);
+        onDropFood(e.clientX, e.clientY);
+      });
+    }
+    function onLoop() {
+      if (!onsenOpen) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      const minY = H * 0.32, maxY = H - 70, maxX = W - 44;
+      onItems.forEach(it => {
+        if (!it.drag) {
+          it.vx += (Math.random() - 0.5) * 0.03;
+          it.vy += (Math.random() - 0.5) * 0.03;
+          it.vx *= 0.995;
+          it.vy *= 0.995;
+          if (Math.hypot(it.vx, it.vy) < 0.18) { it.vx += (Math.random() - 0.5) * 0.1; it.vy += (Math.random() - 0.5) * 0.1; }
+          it.x += it.vx;
+          it.y += it.vy;
+          if (it.x < 4) { it.x = 4; it.vx = Math.abs(it.vx) * 0.8; }
+          if (it.x > maxX) { it.x = maxX; it.vx = -Math.abs(it.vx) * 0.8; }
+          if (it.y < minY) { it.y = minY; it.vy = Math.abs(it.vy) * 0.8; }
+          if (it.y > maxY) { it.y = maxY; it.vy = -Math.abs(it.vy) * 0.8; }
+        }
+        it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px)';
+      });
+      onKoiStep(W, H);
+      onRaf = requestAnimationFrame(onLoop);
+    }
+    function onSchedule(minMs, rangeMs, fn) {
+      const tick = () => {
+        onTimers.push(setTimeout(() => {
+          if (!onsenOpen) return;
+          fn();
+          tick();
+        }, minMs + Math.random() * rangeMs));
+      };
+      tick();
+    }
+    function onLock(on) {
+      container.inert = on;
+      hiddenLink.inert = on;
+      infoBtn.inert = on;
+      achBtn.inert = on;
+    }
+    function openOnsen() {
+      if (onsenOpen || !(capyLocked || state.c)) return;
+      buildOnsen();
+      // время суток и сезон по часам устройства
+      const ph = onPhase();
+      onsen.classList.remove('ph-day', 'ph-dusk', 'ph-night');
+      onsen.classList.add('ph-' + ph);
+      onsen.classList.toggle('spring', onSpring());
+      onsen.querySelectorAll('.on-lantern').forEach(l => l.classList.toggle('lit', ph !== 'day'));
+      if (ph === 'dusk' && !/^#(day|dusk|night)$/.test(ON_HASH)) unlock('sunset');
+      if (onSpring() && ON_HASH !== '#spring') unlock('sakura');
+      onsen.hidden = false;
+      onsenOpen = true;
+      onLock(true);
+      onAudioStart();
+      onLoop();
+      onSchedule(2000, 3500, onBubble);
+      onSchedule(1000, 0, onMidnightCheck);
+      onSchedule(9000, 8000, () => {
+        onCroak();
+        const frogs = onsen.querySelectorAll('.on-frog');
+        if (frogs.length) onAnim(frogs[Math.floor(Math.random() * frogs.length)], 'jump');
+      });
+      onTimers.push(setTimeout(() => { if (onsenOpen) unlock('bath'); }, 120000));
+      const hint = onsen.querySelector('.on-hint');
+      if (hint) { hint.style.opacity = '0.85'; onTimers.push(setTimeout(() => { hint.style.opacity = '0'; }, 6000)); }
+      unlock('onsen');
+      const ex = document.getElementById('onExit');
+      if (ex) ex.focus();
+    }
+    function closeOnsen() {
+      if (!onsenOpen) return;
+      onsenOpen = false;
+      onsen.hidden = true;
+      onFood.forEach(f => f.el.remove());
+      onFood = [];
+      cancelAnimationFrame(onRaf);
+      onTimers.forEach(clearTimeout);
+      onTimers = [];
+      onAudioStop();
+      onLock(false);
+      if (!onsenBtn.hidden) onsenBtn.focus();
+    }
+    onsenBtn.addEventListener('click', openOnsen);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && onsenOpen) closeOnsen(); });
 
     // ---------- Правый клик, DevTools, батарея ----------
     document.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -3322,6 +4377,7 @@
       saveAch();
     }).catch(() => {});
     startDetectors();
+    initNewYear();
   </script>
 </body>
 </html>
