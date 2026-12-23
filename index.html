@@ -656,6 +656,15 @@
     .on-man-i svg { width: 42px; height: 42px; display: block; }
     .on-lantern { font-size: 0; width: 34px; }
     .on-lantern svg { width: 100%; display: block; }
+    /* ссылки на резюме и LinkedIn остаются доступны в онсэне и лежат над сценой */
+    .on-links {
+      position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 11;
+      display: flex; padding: 2px 6px; border-radius: 16px; white-space: nowrap;
+      background: rgba(0, 0, 0, 0.3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .on-links .footer-link { display: inline-flex; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.92); }
+    .on-links .footer-link svg { width: 12px; height: 12px; flex: none; }
+    .on-links .footer-link:hover { color: #ffffff; }
     /* ---------- онсэн: время суток, сезоны, салют, карпы кои ---------- */
     #onsen { --hill1: #0c2a3b; --hill2: #0a2230; --cloud: rgba(255, 255, 255, 0.85); }
     .on-hills .h1 { fill: var(--hill1); }
@@ -2943,7 +2952,8 @@
       { id: 'sunset', e: '🌇', n: 'Закат в онсэне', d: 'Зайти в онсэн вечером или на рассвете (5–8 и 17–21 час). Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
       { id: 'sakura', e: '🌸', n: 'Сакура', d: 'Зайти в онсэн весной (март — май). Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
       { id: 'fireworks', e: '🎆', n: 'Салют', d: 'Запустить салют в онсэне (тап по небу в новогоднем режиме). Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 },
-      { id: 'midnight', e: '🕛', n: 'Полночь в онсэне', d: 'Быть в онсэне в новогоднюю полночь. Бонус: не входит в общий счёт и не нужен для «Платины»', s: 1, x: 1 }
+      { id: 'midnight', e: '🕛', n: 'Полночь в онсэне', d: 'Быть в онсэне в новогоднюю полночь. Бонус: не входит в общий счёт и не нужен для «Платины»', s: 1, x: 1 },
+      { id: 'wednesday', e: '🐸', n: 'Среда, мои чуваки', d: 'Тапнуть лягушку в онсэне в среду. Бонус: не входит в общий счёт и не нужен для «Платины»', x: 1 }
     ];
     const COUNT_ACH = [[1, 'first'], [10, 'ten'], [50, 'fifty'], [100, 'hundred'], [300, 'three'], [500, 'five'],
                        [1000, 'thousand'], [2000, 'twothousand'], [5000, 'fivethousand']];
@@ -4084,7 +4094,9 @@
           e.stopPropagation();
           onCroak();
           onAnim(fr, 'jump');
-          onFloat('ква', e.clientX, e.clientY - 20);
+          const wed = new Date().getDay() === 3;   // среда
+          onFloat(wed ? 'Среда, мои чуваки!' : 'ква', e.clientX, e.clientY - 20);
+          if (wed) unlock('wednesday');
           onFrogTaps++;
           if (onFrogTaps >= 5) unlock('frogs');
         });
@@ -4152,9 +4164,18 @@
       onsen.appendChild(exit);
       onsen.appendChild(mute);
 
+      // ссылки на резюме и LinkedIn (копия нижних ссылок страницы)
+      const links = onEl('div', 'on-links');
+      const linksClone = document.querySelector('.footer-links').cloneNode(true);
+      linksClone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      links.appendChild(linksClone);
+      links.addEventListener('pointerdown', (e) => e.stopPropagation());   // тап по ссылке не трогает воду
+      onsen.appendChild(links);
+
       // круги на воде по касанию
       onsen.addEventListener('pointerdown', (e) => {
-        if (e.target.closest && e.target.closest('.on-btn')) return;
+        if (e.target.closest && e.target.closest('.on-btn, .on-links')) return;
+        if (e.clientY > window.innerHeight - 90) return;   // полоса со ссылками: воду не трогаем
         if (e.clientY < window.innerHeight * 0.3) {
           if (NY) { onLaunch(e.clientX, e.clientY); unlock('fireworks'); }   // тап по небу: салют
           return;
@@ -4167,7 +4188,7 @@
     function onLoop() {
       if (!onsenOpen) return;
       const W = window.innerWidth, H = window.innerHeight;
-      const minY = H * 0.32, maxY = H - 70, maxX = W - 44;
+      const minY = H * 0.32, maxY = H - 140, maxX = W - 44;   // снизу оставляем полосу под ссылки
       onItems.forEach(it => {
         if (!it.drag) {
           it.vx += (Math.random() - 0.5) * 0.03;
@@ -4182,6 +4203,7 @@
           if (it.y < minY) { it.y = minY; it.vy = Math.abs(it.vy) * 0.8; }
           if (it.y > maxY) { it.y = maxY; it.vy = -Math.abs(it.vy) * 0.8; }
         }
+        if (it.drag && it.y > maxY) it.y = maxY;   // и перетаскиваемый мандарин не заезжает на ссылки
         it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px)';
       });
       onKoiStep(W, H);
