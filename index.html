@@ -2245,6 +2245,7 @@
     let lastMsgIndex = -1;
     let lastBtnIndex = 0;
     let hideTimeout;
+    let liLockTimer = null;
     let clickStreak = 0;
     let lastClickTime = 0;
     let particles = [];
@@ -3270,6 +3271,12 @@
 
         setRandomMessageGradient();
         setMessage(nextMsg.text);
+        // сообщение со ссылкой на LinkedIn: кнопка на 3 секунды отключается, чтобы успеть кликнуть по ссылке
+        if (nextMsg.text.indexOf('LinkedIn') !== -1) {
+          btn.disabled = true;
+          clearTimeout(liLockTimer);
+          liLockTimer = setTimeout(() => { if (!capyLocked && !state.c) btn.disabled = false; }, 3000);
+        }
         if (state.n % 100 === 0) playMilestoneTone();
         burstConfetti(btnCenterX, btnCenterY, 65);
 
